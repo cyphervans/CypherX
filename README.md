@@ -43,3 +43,26 @@ Change immediately after first login.
 
 ## License
 Private — CypherX IT Solutions 2025
+
+## Screenshots
+
+### Homepage
+![Homepage](screenshots/homepage.png)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/admin-dashboard.png)
+
+### Admin Invoices
+![Admin Invoices](screenshots/admin-invoices.png)
+
+### Client Portal
+![Client Portal](screenshots/client-portal.png)
+
+### Portal Invoices
+![Portal Invoices](screenshots/portal-invoices.png)
+
+### Invoice PDF
+![Invoice PDF](screenshots/invoice-pdf.png)
+
+### Login Page
+![Login Page](screenshots/login-page.png)
