@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Services — CypherX</title>
+<style>
+/* ═══════════════════════════════════════════════════
+   CypherX Design System — shared.css
+   All pages import this file
+═══════════════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  --black:  #080808;
+  --black2: #0f0f0f;
+  --black3: #161616;
+  --black4: #1e1e1e;
+  --accent: #2A7DE1;
+  --accent2:#4E9AFF;
+  --accent-dim:rgba(42,125,225,0.10);
+  --accent-border:rgba(42,125,225,0.22);
+  --text:  #e8e2da;
+  --text2: #9a8f85;
+  --text3: #524840;
+  --border:rgba(255,255,255,0.07);
+  --font:  'Inter',ui-sans-serif,system-ui,sans-serif;
+  --glow:  0 0 50px rgba(42,125,225,0.18);
+  --glow2: 0 0 100px rgba(42,125,225,0.12);
+  --r: 12px;
+  --ease:  cubic-bezier(0.4,0,0.2,1);
+}
+
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+html  { scroll-behavior:smooth; }
+body  { font-family:var(--font); background:var(--black); color:var(--text); overflow-x:hidden; line-height:1.6; -webkit-font-smoothing:antialiased; }
+body::after { content:''; position:fixed; inset:0; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E"); opacity:.022; pointer-events:none; z-index:9999; }
+::-webkit-scrollbar { width:5px; } ::-webkit-scrollbar-track { background:var(--black); } ::-webkit-scrollbar-thumb { background:var(--accent); border-radius:4px; }
+
+/* ── NAV ── */
+nav { position:fixed; top:0; left:0; right:0; z-index:200; display:flex; align-items:center; justify-content:space-between; padding:0 5%; height:70px; background:rgba(8,8,8,.95); backdrop-filter:blur(24px); border-bottom:1px solid var(--border); }
+.logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+.logo-text { font-weight:700; font-size:18px; color:#fff; letter-spacing:-.3px; }
+.logo-text span { color:var(--accent); }
+.nav-links { display:flex; align-items:center; gap:28px; list-style:none; }
+.nav-links a { font-size:13px; font-weight:500; color:var(--text2); text-decoration:none; transition:color .2s; }
+.nav-links a:hover, .nav-links a.active { color:#fff; }
+.nav-links a.active { color:var(--accent); }
+.nav-cta { background:var(--accent)!important; color:#fff!important; padding:8px 20px!important; border-radius:6px; font-weight:600!important; box-shadow:0 0 20px rgba(42,125,225,.35); transition:all .2s!important; }
+.nav-cta:hover { background:var(--accent2)!important; box-shadow:0 0 35px rgba(42,125,225,.55)!important; }
+.hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:4px; }
+.hamburger span { display:block; width:22px; height:2px; background:var(--text2); border-radius:2px; transition:.3s; }
+.mobile-menu { display:none; position:fixed; top:70px; left:0; right:0; background:rgba(8,8,8,.98); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); padding:24px 5%; z-index:190; flex-direction:column; }
+.mobile-menu.open { display:flex; }
+.mobile-menu a { font-size:15px; font-weight:500; color:var(--text2); text-decoration:none; padding:15px 0; border-bottom:1px solid var(--border); transition:color .2s; }
+.mobile-menu a:last-child { border-bottom:none; }
+.mobile-menu a:hover { color:var(--accent); }
+
+/* ── UTILS ── */
+.page-wrap { padding-top:70px; }
+section { padding:100px 5%; }
+.eyebrow { display:inline-flex; align-items:center; gap:10px; font-size:11px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
+.eyebrow::before { content:''; display:block; width:24px; height:2px; background:var(--accent); }
+.sec-title { font-size:clamp(28px,3.8vw,50px); font-weight:800; color:#fff; line-height:1.1; letter-spacing:-1.5px; margin-bottom:16px; }
+.sec-sub { font-size:15.5px; font-weight:400; color:var(--text2); max-width:540px; line-height:1.75; }
+.sec-hdr { margin-bottom:60px; }
+.sec-hdr.center { text-align:center; }
+.sec-hdr.center .eyebrow { justify-content:center; }
+.sec-hdr.center .sec-sub { margin:0 auto; }
+.btn-primary { display:inline-flex; align-items:center; gap:8px; background:var(--accent); color:#fff; font-family:var(--font); font-weight:600; font-size:13.5px; padding:12px 28px; border-radius:7px; text-decoration:none; border:none; cursor:pointer; transition:all .25s var(--ease); box-shadow:0 0 30px rgba(42,125,225,.28); }
+.btn-primary:hover { background:var(--accent2); box-shadow:0 0 50px rgba(42,125,225,.48); transform:translateY(-2px); }
+.btn-outline { display:inline-flex; align-items:center; gap:8px; background:transparent; color:var(--text); font-family:var(--font); font-weight:600; font-size:13.5px; padding:11px 28px; border-radius:7px; text-decoration:none; border:1px solid rgba(255,255,255,.14); cursor:pointer; transition:all .25s var(--ease); }
+.btn-outline:hover { border-color:var(--accent); color:var(--accent); transform:translateY(-2px); }
+.btn-sm { padding:8px 18px; font-size:12.5px; }
+.reveal { opacity:0; transform:translateY(24px); transition:opacity .6s var(--ease),transform .6s var(--ease); }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.d1{transition-delay:.07s} .d2{transition-delay:.14s} .d3{transition-delay:.21s} .d4{transition-delay:.28s}
+
+/* ── PAGE HERO (inner pages) ── */
+.page-hero { padding:120px 5% 80px; position:relative; overflow:hidden; border-bottom:1px solid var(--border); }
+.page-hero-bg { position:absolute; inset:0; background-image:repeating-linear-gradient(-55deg,transparent 0px,transparent 40px,rgba(42,125,225,.014) 40px,rgba(42,125,225,.014) 41px); pointer-events:none; }
+.page-hero-orb { position:absolute; width:600px; height:600px; background:radial-gradient(circle,#1a4a8a 0%,transparent 65%); top:-300px; right:-200px; border-radius:50%; filter:blur(100px); opacity:.15; }
+.page-hero-content { position:relative; z-index:1; max-width:700px; }
+.breadcrumb { display:flex; align-items:center; gap:8px; font-size:12px; color:var(--text3); margin-bottom:20px; }
+.breadcrumb a { color:var(--text3); text-decoration:none; transition:color .2s; }
+.breadcrumb a:hover { color:var(--accent); }
+.breadcrumb span { color:var(--text3); }
+.page-title { font-size:clamp(36px,5vw,68px); font-weight:800; color:#fff; line-height:1.05; letter-spacing:-2px; margin-bottom:20px; }
+.page-title em { font-style:normal; color:var(--accent); }
+.page-desc { font-size:17px; color:var(--text2); line-height:1.75; max-width:560px; }
+
+/* ── CARDS ── */
+.card { background:var(--black3); border:1px solid var(--border); border-radius:var(--r); transition:all .3s var(--ease); position:relative; overflow:hidden; }
+.card::after { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,var(--accent),transparent); opacity:0; transition:opacity .3s; }
+.card:hover { border-color:var(--accent-border); background:var(--black4); transform:translateY(-4px); box-shadow:var(--glow); }
+.card:hover::after { opacity:1; }
+.card.featured { border-color:var(--accent-border); background:linear-gradient(135deg,rgba(42,125,225,.07),rgba(42,125,225,.02)); }
+
+/* ── FORM ELEMENTS ── */
+.fg { display:flex; flex-direction:column; gap:5px; margin-bottom:13px; }
+.fg label { font-size:10.5px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:var(--text3); }
+.fg input, .fg select, .fg textarea { background:rgba(0,0,0,.4); border:1px solid var(--border); border-radius:8px; padding:11px 14px; color:var(--text); font-family:var(--font); font-size:13.5px; outline:none; resize:none; width:100%; transition:all .2s; }
+.fg input::placeholder, .fg textarea::placeholder { color:var(--text3); }
+.fg input:focus, .fg select:focus, .fg textarea:focus { border-color:var(--accent); background:rgba(42,125,225,.04); box-shadow:0 0 0 3px rgba(42,125,225,.1); }
+.fg select { appearance:none; cursor:pointer; }
+.fg select option { background:#1e1e1e; color:var(--text); }
+
+/* ── PILL / TAG ── */
+.tag { display:inline-flex; align-items:center; font-size:10px; font-weight:600; letter-spacing:.8px; text-transform:uppercase; color:var(--accent); padding:3px 9px; border:1px solid var(--accent-border); border-radius:3px; background:var(--accent-dim); }
+.tag-gray { color:var(--text2); border-color:rgba(255,255,255,.1); background:rgba(255,255,255,.04); }
+
+/* ── FOOTER ── */
+footer { background:var(--black2); border-top:1px solid var(--border); padding:60px 5% 26px; }
+.footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:44px; margin-bottom:44px; }
+.footer-blurb { font-size:13px; color:var(--text3); line-height:1.7; max-width:250px; margin:13px 0 20px; }
+.footer-socials { display:flex; gap:9px; }
+.fsoc { width:33px; height:33px; background:var(--black3); border:1px solid var(--border); border-radius:6px; display:flex; align-items:center; justify-content:center; color:var(--text3); text-decoration:none; font-size:12px; transition:all .2s; }
+.fsoc:hover { border-color:var(--accent); color:var(--accent); background:var(--accent-dim); }
+.footer-col h4 { font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#fff; margin-bottom:14px; }
+.footer-col ul { list-style:none; display:flex; flex-direction:column; gap:9px; }
+.footer-col ul li a { font-size:13px; color:var(--text3); text-decoration:none; transition:color .2s; }
+.footer-col ul li a:hover { color:var(--accent); }
+.footer-bottom { display:flex; justify-content:space-between; align-items:center; padding-top:20px; border-top:1px solid var(--border); flex-wrap:wrap; gap:12px; }
+.footer-copy { font-size:12px; color:var(--text3); }
+.footer-legal { display:flex; gap:20px; }
+.footer-legal a { font-size:12px; color:var(--text3); text-decoration:none; transition:color .2s; }
+.footer-legal a:hover { color:var(--text2); }
+
+/* ── CTA BAND ── */
+.cta-band { padding:100px 5%; text-align:center; background:var(--black2); position:relative; overflow:hidden; }
+.cta-band::before { content:''; position:absolute; top:-120px; left:50%; transform:translateX(-50%); width:800px; height:400px; background:radial-gradient(ellipse,rgba(42,125,225,.08),transparent); pointer-events:none; }
+.cta-btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px) { .footer-grid { grid-template-columns:1fr 1fr; } }
+@media(max-width:720px) { .nav-links { display:none; } .hamburger { display:flex; } section { padding:70px 5%; } .footer-grid { grid-template-columns:1fr; } }
+
+</style>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+.services-hero{padding:140px 5% 80px;position:relative;overflow:hidden;border-bottom:1px solid var(--border)}
+.sh-bg{position:absolute;inset:0;background-image:repeating-linear-gradient(-55deg,transparent 0,transparent 40px,rgba(42,125,225,.014) 40px,rgba(42,125,225,.014) 41px);pointer-events:none}
+.sh-orb{position:absolute;width:700px;height:700px;background:radial-gradient(circle,#1a4a8a 0%,transparent 65%);top:-300px;right:-200px;border-radius:50%;filter:blur(100px);opacity:.15}
+.sh-content{position:relative;z-index:1}
+.service-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:60px}
+.stab{padding:8px 18px;border-radius:6px;font-size:12px;font-weight:600;letter-spacing:.5px;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--text2);transition:all .2s;font-family:var(--font)}
+.stab:hover,.stab.active{background:var(--accent-dim);border-color:var(--accent-border);color:var(--accent)}
+.service-blocks{display:flex;flex-direction:column;gap:2px}
+.sblock{background:var(--black3);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:border-color .3s}
+.sblock:hover{border-color:var(--accent-border)}
+.sblock-header{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:24px;padding:32px;cursor:pointer}
+.sblock-icon{width:52px;height:52px;background:var(--accent-dim);border:1px solid var(--accent-border);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--accent);flex-shrink:0}
+.sblock-meta{display:flex;flex-direction:column;gap:4px}
+.sblock-name{font-size:18px;font-weight:700;color:#fff;letter-spacing:-.4px}
+.sblock-tagline{font-size:13px;color:var(--text2)}
+.sblock-arr{font-size:18px;color:var(--text3);transition:transform .3s;flex-shrink:0}
+.sblock.open .sblock-arr{transform:rotate(90deg);color:var(--accent)}
+.sblock-body{display:none;padding:0 32px 32px;border-top:1px solid var(--border)}
+.sblock.open .sblock-body{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding-top:32px}
+.sblock-desc{font-size:15px;color:var(--text2);line-height:1.8}
+.sblock-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.sblock-list li{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--text2)}
+.sblock-list li::before{content:'';width:5px;height:5px;background:var(--accent);border-radius:50%;flex-shrink:0;margin-top:6px}
+.sblock-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.proc-card{background:var(--black3);border:1px solid var(--border);border-radius:var(--r);padding:28px;position:relative}
+.proc-num{font-size:42px;font-weight:800;color:rgba(42,125,225,.15);letter-spacing:-2px;line-height:1;margin-bottom:12px}
+.proc-title{font-size:15px;font-weight:700;color:#fff;margin-bottom:8px}
+.proc-desc{font-size:13px;color:var(--text2);line-height:1.65}
+@media(max-width:900px){.sblock.open .sblock-body{grid-template-columns:1fr}.process-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.sblock-header{grid-template-columns:44px 1fr auto;gap:14px;padding:20px}.process-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <a href="index.html" class="logo">
+    <svg width="38" height="44" viewBox="0 0 64 74" fill="none"><polygon points="32,3 59,18 59,56 32,71 5,56 5,18" fill="#2A7DE1" opacity="0.18"/><polygon points="32,3 59,18 59,56 32,71 5,56 5,18" stroke="#2A7DE1" stroke-width="2.8" stroke-linejoin="round"/><polygon points="32,14 50,24 50,50 32,60 14,50 14,24" stroke="#2A7DE1" stroke-width="0.9" stroke-linejoin="round" opacity="0.45"/><text x="32" y="38" text-anchor="middle" dominant-baseline="central" font-family="Inter,sans-serif" font-size="19" font-weight="800" fill="#ffffff" letter-spacing="-0.8">CX</text></svg>
+    <span class="logo-text">Cypher<span>X</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="services.html" class="active">Services</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="contact.html" class="nav-cta">Get in Touch</a></li>
+  </ul>
+  <button class="hamburger" id="ham" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobMenu">
+  <a href="services.html" onclick="toggleMenu()">Services</a>
+  <a href="projects.html" onclick="toggleMenu()">Projects</a>
+  <a href="pricing.html" onclick="toggleMenu()">Pricing</a>
+  <a href="about.html" onclick="toggleMenu()">About</a>
+  <a href="blog.html" onclick="toggleMenu()">Blog</a>
+  <a href="contact.html" onclick="toggleMenu()">Get in Touch</a>
+</div>
+
+<div class="page-wrap">
+  <!-- HERO -->
+  <div class="services-hero">
+    <div class="sh-bg"></div><div class="sh-orb"></div>
+    <div class="sh-content">
+      <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Services</span></div>
+      <div class="eyebrow">What We Offer</div>
+      <h1 class="page-title">Technology services<br/>built for <em>results</em></h1>
+      <p class="page-desc">From quick web builds to deep forensic investigations — every CypherX service is scoped clearly, priced fairly, and delivered by someone who actually cares about the outcome.</p>
+      <div style="display:flex;gap:12px;margin-top:32px">
+        <a href="contact.html" class="btn-primary">Start a Project <i data-lucide="arrow-right" style="width:15px;height:15px"></i></a>
+        <a href="pricing.html" class="btn-outline">View Pricing</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS BAR -->
+  <div style="background:var(--black2);border-bottom:1px solid var(--border);padding:28px 5%;display:flex;gap:48px;flex-wrap:wrap">
+    <div><div style="font-size:26px;font-weight:800;color:#fff;letter-spacing:-1px">50<span style="color:var(--accent)">+</span></div><div style="font-size:10px;font-weight:600;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-top:2px">Projects Delivered</div></div>
+    <div><div style="font-size:26px;font-weight:800;color:#fff;letter-spacing:-1px">6</div><div style="font-size:10px;font-weight:600;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-top:2px">Service Areas</div></div>
+    <div><div style="font-size:26px;font-weight:800;color:#fff;letter-spacing:-1px">24<span style="color:var(--accent)">/7</span></div><div style="font-size:10px;font-weight:600;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-top:2px">Support Available</div></div>
+    <div><div style="font-size:26px;font-weight:800;color:#fff;letter-spacing:-1px">100<span style="color:var(--accent)">%</span></div><div style="font-size:10px;font-weight:600;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-top:2px">Satisfaction Rate</div></div>
+  </div>
+
+  <!-- SERVICE ACCORDIONS -->
+  <section>
+    <div class="sec-hdr reveal">
+      <div class="eyebrow">All Services</div>
+      <h2 class="sec-title">Everything we do</h2>
+      <p class="sec-sub">Click any service to see full details, deliverables, and what's included.</p>
+    </div>
+    <div class="service-tabs" id="serviceTabs">
+      <button class="stab active" onclick="filterService('all',this)">All Services</button>
+      <button class="stab" onclick="filterService('dev',this)">Development</button>
+      <button class="stab" onclick="filterService('infra',this)">Infrastructure</button>
+      <button class="stab" onclick="filterService('crypto',this)">Crypto</button>
+      <button class="stab" onclick="filterService('security',this)">Security</button>
+      <button class="stab" onclick="filterService('ai',this)">AI & Data</button>
+    </div>
+    <div class="service-blocks" id="serviceBlocks">
+
+      <!-- IT Projects -->
+      <div class="sblock open" data-cat="infra">
+        <div class="sblock-header" onclick="toggleBlock(this)">
+          <div class="sblock-icon"><i data-lucide="monitor" style="width:22px;height:22px"></i></div>
+          <div class="sblock-meta"><div class="sblock-name">IT Projects & Solutions</div><div class="sblock-tagline">End-to-end project management and infrastructure delivery</div></div>
+          <div class="sblock-arr">›</div>
+        </div>
+        <div class="sblock-body">
+          <div>
+            <p class="sblock-desc">We plan, procure, configure, and deliver complete IT infrastructure projects. Whether you need a business network built from scratch, server rooms set up, or a full system migration, CypherX handles the entire lifecycle — from requirements to handover documentation.</p>
+            <div class="sblock-tags"><span class="tag">Network Setup</span><span class="tag">System Admin</span><span class="tag">IT Consulting</span><span class="tag">Migration</span></div>
+          </div>
+          <div>
+            <ul class="sblock-list">
+              <li>Full network design, procurement, and installation</li>
+              <li>Server setup and system administration</li>
+              <li>IT infrastructure planning and auditing</li>
+              <li>Technical consulting and documentation</li>
+              <li>Remote monitoring and management setup</li>
+              <li>Vendor liaison and procurement support</li>
+            </ul>
+            <div style="margin-top:20px"><a href="contact.html" class="btn-primary btn-sm">Enquire Now <i data-lucide="arrow-right" style="width:13px;height:13px"></i></a></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Web Dev -->
+      <div class="sblock" data-cat="dev">
+        <div class="sblock-header" onclick="toggleBlock(this)">
+          <div class="sblock-icon"><i data-lucide="code-2" style="width:22px;height:22px"></i></div>
+          <div class="sblock-meta"><div class="sblock-name">Web Development</div><div class="sblock-tagline">Custom websites and web applications built to scale</div></div>
+          <div class="sblock-arr">›</div>
+        </div>
+        <div class="sblock-body">
+          <div>
+            <p class="sblock-desc">From brochure sites to full-stack web applications, CypherX designs and builds digital products that perform. We focus on fast load times, clean code, mobile-first design, and conversion-optimised UX — so your web presence actually works for your business.</p>
+            <div class="sblock-tags"><span class="tag">HTML/CSS</span><span class="tag">PHP</span><span class="tag">React</span><span class="tag">MySQL</span><span class="tag">REST APIs</span></div>
+          </div>
+          <ul class="sblock-list">
+            <li>Business websites and landing pages</li>
+            <li>Custom web application development</li>
+            <li>E-commerce and billing systems</li>
+            <li>API design and integration</li>
+            <li>Website performance and SEO optimisation</li>
+            <li>Ongoing maintenance and hosting support</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Crypto -->
+      <div class="sblock" data-cat="crypto">
+        <div class="sblock-header" onclick="toggleBlock(this)">
+          <div class="sblock-icon"><i data-lucide="bitcoin" style="width:22px;height:22px"></i></div>
+          <div class="sblock-meta"><div class="sblock-name">Crypto & P2P Trading</div><div class="sblock-tagline">P2P operations, automation, and digital asset consulting</div></div>
+          <div class="sblock-arr">›</div>
+        </div>
+        <div class="sblock-body">
+          <div>
+            <p class="sblock-desc">CypherX operates an active P2P trading desk on Bybit, and offers automation tooling and consulting for crypto operators. Whether you need trading bots, session management tools, or strategic advice on building a P2P operation, we have hands-on experience to back it up.</p>
+            <div class="sblock-tags"><span class="tag">Bybit P2P</span><span class="tag">Python Bots</span><span class="tag">Session Automation</span><span class="tag">Consulting</span></div>
+          </div>
+          <ul class="sblock-list">
+            <li>P2P trading automation and session management</li>
+            <li>Telegram notification and reporting bots</li>
+            <li>Exchange API integration and tooling</li>
+            <li>Digital asset strategy consulting</li>
+            <li>Crypto payment gateway integration</li>
+            <li>Portfolio monitoring dashboards</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Forensics -->
+      <div class="sblock" data-cat="security">
+        <div class="sblock-header" onclick="toggleBlock(this)">
+          <div class="sblock-icon"><i data-lucide="shield" style="width:22px;height:22px"></i></div>
+          <div class="sblock-meta"><div class="sblock-name">Data & Computer Forensics</div><div class="sblock-tagline">Investigations, data recovery, and OSINT intelligence</div></div>
+          <div class="sblock-arr">›</div>
+        </div>
+        <div class="sblock-body">
+          <div>
+            <p class="sblock-desc">Using professional forensic tools and methodologies, CypherX helps organisations investigate incidents, recover lost data, and understand what happened in digital environments. Our forensic work follows chain-of-custody best practices and produces documented, defensible reports.</p>
+            <div class="sblock-tags"><span class="tag">OSINT</span><span class="tag">SpiderFoot</span><span class="tag">Data Recovery</span><span class="tag">Incident Response</span></div>
+          </div>
+          <ul class="sblock-list">
+            <li>Digital forensic investigation and reporting</li>
+            <li>Data recovery from damaged or deleted storage</li>
+            <li>OSINT and open-source intelligence gathering</li>
+            <li>Compromise and breach analysis</li>
+            <li>Crypto wallet and transaction tracing</li>
+            <li>Forensic evidence documentation</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- AI -->
+      <div class="sblock" data-cat="ai">
+        <div class="sblock-header" onclick="toggleBlock(this)">
+          <div class="sblock-icon"><i data-lucide="cpu" style="width:22px;height:22px"></i></div>
+          <div class="sblock-meta"><div class="sblock-name">AI & New Technologies</div><div class="sblock-tagline">Automation workflows, AI integration, and emerging tech</div></div>
+          <div class="sblock-arr">›</div>
+        </div>
+        <div class="sblock-body">
+          <div>
+            <p class="sblock-desc">We help businesses implement AI tools and automated workflows that save time and reduce errors. From n8n pipelines to LLM-powered applications, CypherX bridges the gap between cutting-edge technology and practical everyday business use.</p>
+            <div class="sblock-tags"><span class="tag">n8n</span><span class="tag">Zapier</span><span class="tag">LLM APIs</span><span class="tag">Python</span><span class="tag">Automation</span></div>
+          </div>
+          <ul class="sblock-list">
+            <li>AI chatbot and assistant integration</li>
+            <li>Business process automation with n8n / Zapier</li>
+            <li>Custom LLM-powered application development</li>
+            <li>Data pipeline design and automation</li>
+            <li>IoT system design and integration</li>
+            <li>Technology readiness consulting</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- DB -->
+      <div class="sblock" data-cat="dev">
+        <div class="sblock-header" onclick="toggleBlock(this)">
+          <div class="sblock-icon"><i data-lucide="database" style="width:22px;height:22px"></i></div>
+          <div class="sblock-meta"><div class="sblock-name">Database Management</div><div class="sblock-tagline">Design, optimisation, and administration of your data layer</div></div>
+          <div class="sblock-arr">›</div>
+        </div>
+        <div class="sblock-body">
+          <div>
+            <p class="sblock-desc">Your database is the foundation everything sits on. CypherX designs schemas that scale, optimises slow queries, and administers your database infrastructure so it stays fast, reliable, and secure — whether it's running on a shared host or a cloud cluster.</p>
+            <div class="sblock-tags"><span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">SQLite</span><span class="tag">Schema Design</span></div>
+          </div>
+          <ul class="sblock-list">
+            <li>Database schema design and normalisation</li>
+            <li>Query optimisation and indexing</li>
+            <li>Database administration and monitoring</li>
+            <li>Backup and recovery configuration</li>
+            <li>Data migration between platforms</li>
+            <li>Performance tuning and capacity planning</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- OUR PROCESS -->
+  <section style="background:var(--black2)">
+    <div class="sec-hdr center reveal">
+      <div class="eyebrow">How We Work</div>
+      <h2 class="sec-title">Our delivery process</h2>
+      <p class="sec-sub">Every engagement follows the same disciplined approach — no surprises, no scope creep.</p>
+    </div>
+    <div class="process-grid">
+      <div class="proc-card reveal d1"><div class="proc-num">01</div><div class="proc-title">Discovery & Scoping</div><p class="proc-desc">We start with a structured conversation to understand your problem, constraints, and goals. Nothing gets quoted until we fully understand the scope.</p></div>
+      <div class="proc-card reveal d2"><div class="proc-num">02</div><div class="proc-title">Proposal & Agreement</div><p class="proc-desc">A clear written proposal: deliverables, timeline, cost, and payment milestones. No vague estimates — only commitments we can actually keep.</p></div>
+      <div class="proc-card reveal d3"><div class="proc-num">03</div><div class="proc-title">Build & Review</div><p class="proc-desc">Development starts immediately. We share progress at defined checkpoints and incorporate your feedback before moving to the next phase.</p></div>
+      <div class="proc-card reveal d1"><div class="proc-num">04</div><div class="proc-title">Testing & QA</div><p class="proc-desc">Every deliverable is tested against the original requirements. We catch issues before you do — not after handover.</p></div>
+      <div class="proc-card reveal d2"><div class="proc-num">05</div><div class="proc-title">Deployment</div><p class="proc-desc">We handle deployment, configuration, and go-live support. Your team is available from minute one after launch.</p></div>
+      <div class="proc-card reveal d3"><div class="proc-num">06</div><div class="proc-title">Support & Iteration</div><p class="proc-desc">Post-launch we stay available for support, bug fixes, and future iterations. Our relationship doesn't end at delivery.</p></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-band">
+    <div class="eyebrow reveal" style="justify-content:center">Ready to Start?</div>
+    <h2 class="sec-title reveal">Tell us what you need</h2>
+    <p class="sec-sub reveal" style="margin:0 auto 32px">We'll scope your project, give you a fair quote, and get started within days.</p>
+    <div class="cta-btns reveal"><a href="contact.html" class="btn-primary">Start a Project</a><a href="pricing.html" class="btn-outline">See Pricing</a></div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" style="display:inline-flex;align-items:center;gap:10px;margin-bottom:13px;text-decoration:none">
+          <svg width="30" height="35" viewBox="0 0 64 74" fill="none"><polygon points="32,3 59,18 59,56 32,71 5,56 5,18" fill="#2A7DE1" opacity="0.18"/><polygon points="32,3 59,18 59,56 32,71 5,56 5,18" stroke="#2A7DE1" stroke-width="2.8" stroke-linejoin="round"/><polygon points="32,14 50,24 50,50 32,60 14,50 14,24" stroke="#2A7DE1" stroke-width="0.9" stroke-linejoin="round" opacity="0.45"/><text x="32" y="38" text-anchor="middle" dominant-baseline="central" font-family="Inter,sans-serif" font-size="19" font-weight="800" fill="#ffffff" letter-spacing="-0.8">CX</text></svg>
+          <span style="font-weight:700;font-size:18px;color:#fff;letter-spacing:-.3px">Cypher<span style="color:#2A7DE1">X</span></span>
+        </a>
+        <p class="footer-blurb">A full-service IT solutions company delivering web development, automation, crypto infrastructure, forensics, and AI integration from Nairobi, Kenya.</p>
+        <div class="footer-socials"><a href="#" class="fsoc">𝕏</a><a href="#" class="fsoc">in</a><a href="#" class="fsoc">gh</a><a href="#" class="fsoc">▶</a></div>
+      </div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">IT Projects</a></li><li><a href="services.html">Web Dev</a></li><li><a href="services.html">Crypto & P2P</a></li><li><a href="services.html">Forensics</a></li><li><a href="services.html">AI & Automation</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="blog.html">Blog</a></li><li><a href="projects.html">Projects</a></li><li><a href="contact.html">Contact</a></li><li><a href="careers.html">Careers</a></li></ul></div>
+      <div class="footer-col"><h4>Account</h4><ul><li><a href="login.html">Login</a></li><li><a href="signup.html">Sign Up</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="#">Documentation</a></li><li><a href="mailto:hello@cypherx.co.ke">hello@cypherx.co.ke</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><div class="footer-copy">© 2025 CypherX. All rights reserved. Nairobi, Kenya.</div><div class="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div></div>
+  </footer>
+</div>
+
+<script>
+
+function toggleMenu(){document.getElementById('mobMenu').classList.toggle('open');}
+function toggleBlock(header){const block=header.closest('.sblock');block.classList.toggle('open');}
+function filterService(cat,btn){
+  document.querySelectorAll('.stab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.sblock').forEach(b=>{
+    if(cat==='all'||b.dataset.cat===cat){b.style.display=''}
+    else{b.style.display='none'}
+  });
+}
+const reveals=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting){el.target.classList.add('visible');obs.unobserve(el.target);}});},{threshold:.08});
+reveals.forEach(r=>obs.observe(r));
+</script>
+<script>
+// Lucide icons init
+(function initLucide(){
+  if(typeof lucide!=='undefined'){lucide.createIcons();}
+  else{document.addEventListener('DOMContentLoaded',function(){if(typeof lucide!=='undefined')lucide.createIcons();});}
+})();
+// Mobile menu
+function toggleMenu(){const m=document.getElementById('mobMenu');if(m)m.classList.toggle('open');}
+// Scroll reveal
+const _reveals=document.querySelectorAll('.reveal');
+const _obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');_obs.unobserve(e.target);}});},{threshold:0.08});
+_reveals.forEach(function(r){_obs.observe(r);});
+</script>
+</body>
+</html>

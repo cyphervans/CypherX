@@ -1,0 +1,26 @@
+{
+  "name": "cyphervans/cypherx-backend",
+  "description": "CypherX IT Solutions — Backend API",
+  "type": "project",
+  "require": {
+    "php": "^8.2",
+    "firebase/php-jwt": "^7.0",
+    "phpmailer/phpmailer": "^6.9",
+    "vlucas/phpdotenv": "^5.6",
+    "respect/validation": "^2.3",
+    "dompdf/dompdf": "^3.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "CypherX\\": "src/"
+    }
+  },
+  "config": {
+    "audit": {
+      "abandoned": "ignore",
+      "ignore": {
+        "PKSA-y2cr-5h3j-g3ys": "Acknowledged — will update before production deployment"
+      }
+    }
+  }
+}

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Careers — CypherX</title>
+<style>
+/* ═══════════════════════════════════════════════════
+   CypherX Design System — shared.css
+   All pages import this file
+═══════════════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  --black:  #080808;
+  --black2: #0f0f0f;
+  --black3: #161616;
+  --black4: #1e1e1e;
+  --accent: #2A7DE1;
+  --accent2:#4E9AFF;
+  --accent-dim:rgba(42,125,225,0.10);
+  --accent-border:rgba(42,125,225,0.22);
+  --text:  #e8e2da;
+  --text2: #9a8f85;
+  --text3: #524840;
+  --border:rgba(255,255,255,0.07);
+  --font:  'Inter',ui-sans-serif,system-ui,sans-serif;
+  --glow:  0 0 50px rgba(42,125,225,0.18);
+  --glow2: 0 0 100px rgba(42,125,225,0.12);
+  --r: 12px;
+  --ease:  cubic-bezier(0.4,0,0.2,1);
+}
+
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+html  { scroll-behavior:smooth; }
+body  { font-family:var(--font); background:var(--black); color:var(--text); overflow-x:hidden; line-height:1.6; -webkit-font-smoothing:antialiased; }
+body::after { content:''; position:fixed; inset:0; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E"); opacity:.022; pointer-events:none; z-index:9999; }
+::-webkit-scrollbar { width:5px; } ::-webkit-scrollbar-track { background:var(--black); } ::-webkit-scrollbar-thumb { background:var(--accent); border-radius:4px; }
+
+/* ── NAV ── */
+nav { position:fixed; top:0; left:0; right:0; z-index:200; display:flex; align-items:center; justify-content:space-between; padding:0 5%; height:70px; background:rgba(8,8,8,.95); backdrop-filter:blur(24px); border-bottom:1px solid var(--border); }
+.logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+.logo-text { font-weight:700; font-size:18px; color:#fff; letter-spacing:-.3px; }
+.logo-text span { color:var(--accent); }
+.nav-links { display:flex; align-items:center; gap:28px; list-style:none; }
+.nav-links a { font-size:13px; font-weight:500; color:var(--text2); text-decoration:none; transition:color .2s; }
+.nav-links a:hover, .nav-links a.active { color:#fff; }
+.nav-links a.active { color:var(--accent); }
+.nav-cta { background:var(--accent)!important; color:#fff!important; padding:8px 20px!important; border-radius:6px; font-weight:600!important; box-shadow:0 0 20px rgba(42,125,225,.35); transition:all .2s!important; }
+.nav-cta:hover { background:var(--accent2)!important; box-shadow:0 0 35px rgba(42,125,225,.55)!important; }
+.hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:4px; }
+.hamburger span { display:block; width:22px; height:2px; background:var(--text2); border-radius:2px; transition:.3s; }
+.mobile-menu { display:none; position:fixed; top:70px; left:0; right:0; background:rgba(8,8,8,.98); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); padding:24px 5%; z-index:190; flex-direction:column; }
+.mobile-menu.open { display:flex; }
+.mobile-menu a { font-size:15px; font-weight:500; color:var(--text2); text-decoration:none; padding:15px 0; border-bottom:1px solid var(--border); transition:color .2s; }
+.mobile-menu a:last-child { border-bottom:none; }
+.mobile-menu a:hover { color:var(--accent); }
+
+/* ── UTILS ── */
+.page-wrap { padding-top:70px; }
+section { padding:100px 5%; }
+.eyebrow { display:inline-flex; align-items:center; gap:10px; font-size:11px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
+.eyebrow::before { content:''; display:block; width:24px; height:2px; background:var(--accent); }
+.sec-title { font-size:clamp(28px,3.8vw,50px); font-weight:800; color:#fff; line-height:1.1; letter-spacing:-1.5px; margin-bottom:16px; }
+.sec-sub { font-size:15.5px; font-weight:400; color:var(--text2); max-width:540px; line-height:1.75; }
+.sec-hdr { margin-bottom:60px; }
+.sec-hdr.center { text-align:center; }
+.sec-hdr.center .eyebrow { justify-content:center; }
+.sec-hdr.center .sec-sub { margin:0 auto; }
+.btn-primary { display:inline-flex; align-items:center; gap:8px; background:var(--accent); color:#fff; font-family:var(--font); font-weight:600; font-size:13.5px; padding:12px 28px; border-radius:7px; text-decoration:none; border:none; cursor:pointer; transition:all .25s var(--ease); box-shadow:0 0 30px rgba(42,125,225,.28); }
+.btn-primary:hover { background:var(--accent2); box-shadow:0 0 50px rgba(42,125,225,.48); transform:translateY(-2px); }
+.btn-outline { display:inline-flex; align-items:center; gap:8px; background:transparent; color:var(--text); font-family:var(--font); font-weight:600; font-size:13.5px; padding:11px 28px; border-radius:7px; text-decoration:none; border:1px solid rgba(255,255,255,.14); cursor:pointer; transition:all .25s var(--ease); }
+.btn-outline:hover { border-color:var(--accent); color:var(--accent); transform:translateY(-2px); }
+.btn-sm { padding:8px 18px; font-size:12.5px; }
+.reveal { opacity:0; transform:translateY(24px); transition:opacity .6s var(--ease),transform .6s var(--ease); }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.d1{transition-delay:.07s} .d2{transition-delay:.14s} .d3{transition-delay:.21s} .d4{transition-delay:.28s}
+
+/* ── PAGE HERO (inner pages) ── */
+.page-hero { padding:120px 5% 80px; position:relative; overflow:hidden; border-bottom:1px solid var(--border); }
+.page-hero-bg { position:absolute; inset:0; background-image:repeating-linear-gradient(-55deg,transparent 0px,transparent 40px,rgba(42,125,225,.014) 40px,rgba(42,125,225,.014) 41px); pointer-events:none; }
+.page-hero-orb { position:absolute; width:600px; height:600px; background:radial-gradient(circle,#1a4a8a 0%,transparent 65%); top:-300px; right:-200px; border-radius:50%; filter:blur(100px); opacity:.15; }
+.page-hero-content { position:relative; z-index:1; max-width:700px; }
+.breadcrumb { display:flex; align-items:center; gap:8px; font-size:12px; color:var(--text3); margin-bottom:20px; }
+.breadcrumb a { color:var(--text3); text-decoration:none; transition:color .2s; }
+.breadcrumb a:hover { color:var(--accent); }
+.breadcrumb span { color:var(--text3); }
+.page-title { font-size:clamp(36px,5vw,68px); font-weight:800; color:#fff; line-height:1.05; letter-spacing:-2px; margin-bottom:20px; }
+.page-title em { font-style:normal; color:var(--accent); }
+.page-desc { font-size:17px; color:var(--text2); line-height:1.75; max-width:560px; }
+
+/* ── CARDS ── */
+.card { background:var(--black3); border:1px solid var(--border); border-radius:var(--r); transition:all .3s var(--ease); position:relative; overflow:hidden; }
+.card::after { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,var(--accent),transparent); opacity:0; transition:opacity .3s; }
+.card:hover { border-color:var(--accent-border); background:var(--black4); transform:translateY(-4px); box-shadow:var(--glow); }
+.card:hover::after { opacity:1; }
+.card.featured { border-color:var(--accent-border); background:linear-gradient(135deg,rgba(42,125,225,.07),rgba(42,125,225,.02)); }
+
+/* ── FORM ELEMENTS ── */
+.fg { display:flex; flex-direction:column; gap:5px; margin-bottom:13px; }
+.fg label { font-size:10.5px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:var(--text3); }
+.fg input, .fg select, .fg textarea { background:rgba(0,0,0,.4); border:1px solid var(--border); border-radius:8px; padding:11px 14px; color:var(--text); font-family:var(--font); font-size:13.5px; outline:none; resize:none; width:100%; transition:all .2s; }
+.fg input::placeholder, .fg textarea::placeholder { color:var(--text3); }
+.fg input:focus, .fg select:focus, .fg textarea:focus { border-color:var(--accent); background:rgba(42,125,225,.04); box-shadow:0 0 0 3px rgba(42,125,225,.1); }
+.fg select { appearance:none; cursor:pointer; }
+.fg select option { background:#1e1e1e; color:var(--text); }
+
+/* ── PILL / TAG ── */
+.tag { display:inline-flex; align-items:center; font-size:10px; font-weight:600; letter-spacing:.8px; text-transform:uppercase; color:var(--accent); padding:3px 9px; border:1px solid var(--accent-border); border-radius:3px; background:var(--accent-dim); }
+.tag-gray { color:var(--text2); border-color:rgba(255,255,255,.1); background:rgba(255,255,255,.04); }
+
+/* ── FOOTER ── */
+footer { background:var(--black2); border-top:1px solid var(--border); padding:60px 5% 26px; }
+.footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:44px; margin-bottom:44px; }
+.footer-blurb { font-size:13px; color:var(--text3); line-height:1.7; max-width:250px; margin:13px 0 20px; }
+.footer-socials { display:flex; gap:9px; }
+.fsoc { width:33px; height:33px; background:var(--black3); border:1px solid var(--border); border-radius:6px; display:flex; align-items:center; justify-content:center; color:var(--text3); text-decoration:none; font-size:12px; transition:all .2s; }
+.fsoc:hover { border-color:var(--accent); color:var(--accent); background:var(--accent-dim); }
+.footer-col h4 { font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#fff; margin-bottom:14px; }
+.footer-col ul { list-style:none; display:flex; flex-direction:column; gap:9px; }
+.footer-col ul li a { font-size:13px; color:var(--text3); text-decoration:none; transition:color .2s; }
+.footer-col ul li a:hover { color:var(--accent); }
+.footer-bottom { display:flex; justify-content:space-between; align-items:center; padding-top:20px; border-top:1px solid var(--border); flex-wrap:wrap; gap:12px; }
+.footer-copy { font-size:12px; color:var(--text3); }
+.footer-legal { display:flex; gap:20px; }
+.footer-legal a { font-size:12px; color:var(--text3); text-decoration:none; transition:color .2s; }
+.footer-legal a:hover { color:var(--text2); }
+
+/* ── CTA BAND ── */
+.cta-band { padding:100px 5%; text-align:center; background:var(--black2); position:relative; overflow:hidden; }
+.cta-band::before { content:''; position:absolute; top:-120px; left:50%; transform:translateX(-50%); width:800px; height:400px; background:radial-gradient(ellipse,rgba(42,125,225,.08),transparent); pointer-events:none; }
+.cta-btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px) { .footer-grid { grid-template-columns:1fr 1fr; } }
+@media(max-width:720px) { .nav-links { display:none; } .hamburger { display:flex; } section { padding:70px 5%; } .footer-grid { grid-template-columns:1fr; } }
+
+</style>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+.perks-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.perk-card{background:var(--black3);border:1px solid var(--border);border-radius:var(--r);padding:28px;transition:all .3s var(--ease)}
+.perk-card:hover{border-color:var(--accent-border);transform:translateY(-4px)}
+.perk-icon{width:44px;height:44px;background:var(--accent-dim);border:1px solid var(--accent-border);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--accent);margin-bottom:14px}
+.perk-title{font-size:14px;font-weight:700;color:#fff;margin-bottom:6px}
+.perk-desc{font-size:13px;color:var(--text2);line-height:1.6}
+.jobs-list{display:flex;flex-direction:column;gap:12px}
+.job-card{background:var(--black3);border:1px solid var(--border);border-radius:var(--r);padding:28px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px;transition:all .3s var(--ease);text-decoration:none}
+.job-card:hover{border-color:var(--accent-border);background:var(--black4)}
+.job-type{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.job-title{font-size:18px;font-weight:700;color:#fff;letter-spacing:-.3px;margin-bottom:6px}
+.job-meta{display:flex;gap:16px;font-size:12px;color:var(--text3)}
+.job-meta span{display:flex;align-items:center;gap:5px}
+.job-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.open-apply{background:var(--black2);border:1px solid var(--border);border-radius:16px;padding:48px;text-align:center;position:relative;overflow:hidden}
+.open-apply::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:400px;height:300px;background:radial-gradient(ellipse,rgba(42,125,225,.07),transparent);pointer-events:none}
+@media(max-width:700px){.perks-grid{grid-template-columns:1fr 1fr}.job-card{grid-template-columns:1fr}}
+@media(max-width:500px){.perks-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <a href="index.html" class="logo">
+    <svg width="38" height="44" viewBox="0 0 64 74" fill="none"><polygon points="32,3 59,18 59,56 32,71 5,56 5,18" fill="#2A7DE1" opacity="0.18"/><polygon points="32,3 59,18 59,56 32,71 5,56 5,18" stroke="#2A7DE1" stroke-width="2.8" stroke-linejoin="round"/><polygon points="32,14 50,24 50,50 32,60 14,50 14,24" stroke="#2A7DE1" stroke-width="0.9" stroke-linejoin="round" opacity="0.45"/><text x="32" y="38" text-anchor="middle" dominant-baseline="central" font-family="Inter,sans-serif" font-size="19" font-weight="800" fill="#ffffff" letter-spacing="-0.8">CX</text></svg>
+    <span class="logo-text">Cypher<span>X</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="services.html">Services</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="contact.html" class="nav-cta">Get in Touch</a></li>
+  </ul>
+  <button class="hamburger" id="ham" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobMenu">
+  <a href="services.html" onclick="toggleMenu()">Services</a><a href="projects.html" onclick="toggleMenu()">Projects</a><a href="pricing.html" onclick="toggleMenu()">Pricing</a><a href="about.html" onclick="toggleMenu()">About</a><a href="blog.html" onclick="toggleMenu()">Blog</a><a href="contact.html" onclick="toggleMenu()">Get in Touch</a>
+</div>
+
+<div class="page-wrap">
+  <div class="page-hero">
+    <div class="page-hero-bg"></div><div class="page-hero-orb"></div>
+    <div class="page-hero-content">
+      <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Careers</span></div>
+      <div class="eyebrow">Join CypherX</div>
+      <h1 class="page-title">Build real things<br/>with <em>real impact</em></h1>
+      <p class="page-desc">CypherX is a small, technical team doing meaningful work in Kenya's tech ecosystem. If you're sharp, self-directed, and care about quality — we'd like to hear from you.</p>
+    </div>
+  </div>
+
+  <!-- PERKS -->
+  <section>
+    <div class="sec-hdr center reveal">
+      <div class="eyebrow">Why CypherX</div>
+      <h2 class="sec-title">What working here looks like</h2>
+    </div>
+    <div class="perks-grid">
+      <div class="perk-card reveal d1"><div class="perk-icon"><i data-lucide="code-2" style="width:20px;height:20px"></i></div><div class="perk-title">Real work, real ownership</div><p class="perk-desc">No endless ticket queues. You take a project, you own it from scope to delivery, you see it live. Every engineer ships.</p></div>
+      <div class="perk-card reveal d2"><div class="perk-icon"><i data-lucide="zap" style="width:20px;height:20px"></i></div><div class="perk-title">Fast-moving environment</div><p class="perk-desc">We're small and decisive. New tools get evaluated in days, not quarters. Good ideas get built, not buried in process.</p></div>
+      <div class="perk-card reveal d3"><div class="perk-icon"><i data-lucide="map-pin" style="width:20px;height:20px"></i></div><div class="perk-title">Remote-first, Kenya-based</div><p class="perk-desc">Work from anywhere in Kenya. No daily commute, no rigid 9–5. We care about what you build, not where you sit.</p></div>
+      <div class="perk-card reveal d1"><div class="perk-icon"><i data-lucide="book-open" style="width:20px;height:20px"></i></div><div class="perk-title">Learning budget</div><p class="perk-desc">Courses, certifications, books — we invest in people who want to grow. Especially in forensics, AI, and cloud.</p></div>
+      <div class="perk-card reveal d2"><div class="perk-icon"><i data-lucide="users" style="width:20px;height:20px"></i></div><div class="perk-title">Small team, big trust</div><p class="perk-desc">You're not a headcount. Your opinions matter, your work is visible, and your name goes on what you build.</p></div>
+      <div class="perk-card reveal d3"><div class="perk-icon"><i data-lucide="trending-up" style="width:20px;height:20px"></i></div><div class="perk-title">Grow with the company</div><p class="perk-desc">Early team members will have the opportunity to grow into senior and lead roles as CypherX scales. We promote from within.</p></div>
+    </div>
+  </section>
+
+  <!-- OPEN ROLES -->
+  <section style="background:var(--black2)">
+    <div class="sec-hdr reveal">
+      <div class="eyebrow">Open Positions</div>
+      <h2 class="sec-title">Current openings</h2>
+      <p class="sec-sub">All roles are remote-first based in Kenya. Contract and part-time engagements considered.</p>
+    </div>
+    <div class="jobs-list">
+      <a href="#apply" class="job-card reveal d1">
+        <div>
+          <div class="job-type">Development</div>
+          <div class="job-title">Junior Full-Stack Developer</div>
+          <div class="job-meta"><span><i data-lucide="map-pin" style="width:11px;height:11px"></i>Remote, Kenya</span><span><i data-lucide="clock" style="width:11px;height:11px"></i>Full-time</span><span><i data-lucide="briefcase" style="width:11px;height:11px"></i>Entry–Mid Level</span></div>
+          <div class="job-tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">HTML/CSS</span><span class="tag">JavaScript</span></div>
+        </div>
+        <div class="btn-outline btn-sm" style="white-space:nowrap">Apply Now →</div>
+      </a>
+      <a href="#apply" class="job-card reveal d2">
+        <div>
+          <div class="job-type">Automation</div>
+          <div class="job-title">Python Automation Engineer</div>
+          <div class="job-meta"><span><i data-lucide="map-pin" style="width:11px;height:11px"></i>Remote, Kenya</span><span><i data-lucide="clock" style="width:11px;height:11px"></i>Contract / Part-time</span><span><i data-lucide="briefcase" style="width:11px;height:11px"></i>Mid Level</span></div>
+          <div class="job-tags"><span class="tag">Python</span><span class="tag">APIs</span><span class="tag">n8n</span><span class="tag">Telegram Bots</span></div>
+        </div>
+        <div class="btn-outline btn-sm" style="white-space:nowrap">Apply Now →</div>
+      </a>
+      <a href="#apply" class="job-card reveal d3">
+        <div>
+          <div class="job-type">Security</div>
+          <div class="job-title">Digital Forensics Analyst (Trainee)</div>
+          <div class="job-meta"><span><i data-lucide="map-pin" style="width:11px;height:11px"></i>Nairobi / Remote</span><span><i data-lucide="clock" style="width:11px;height:11px"></i>Part-time</span><span><i data-lucide="briefcase" style="width:11px;height:11px"></i>Entry Level</span></div>
+          <div class="job-tags"><span class="tag">OSINT</span><span class="tag">SpiderFoot</span><span class="tag">Forensics</span><span class="tag">Linux</span></div>
+        </div>
+        <div class="btn-outline btn-sm" style="white-space:nowrap">Apply Now →</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- OPEN APPLICATION -->
+  <section id="apply">
+    <div class="open-apply reveal">
+      <div class="eyebrow" style="justify-content:center">Don't see your role?</div>
+      <h2 class="sec-title" style="font-size:clamp(24px,3vw,36px)">Send an open application</h2>
+      <p style="font-size:14.5px;color:var(--text2);max-width:480px;margin:0 auto 28px;line-height:1.7">If you're a strong engineer, analyst, or designer who believes in what we're building — send us a message anyway. We always want to hear from sharp people.</p>
+      <a href="contact.html" class="btn-primary">Send Open Application <i data-lucide="arrow-right" style="width:15px;height:15px"></i></a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" style="display:inline-flex;align-items:center;gap:10px;margin-bottom:13px;text-decoration:none">
+          <svg width="30" height="35" viewBox="0 0 64 74" fill="none"><polygon points="32,3 59,18 59,56 32,71 5,56 5,18" fill="#2A7DE1" opacity="0.18"/><polygon points="32,3 59,18 59,56 32,71 5,56 5,18" stroke="#2A7DE1" stroke-width="2.8" stroke-linejoin="round"/><polygon points="32,14 50,24 50,50 32,60 14,50 14,24" stroke="#2A7DE1" stroke-width="0.9" stroke-linejoin="round" opacity="0.45"/><text x="32" y="38" text-anchor="middle" dominant-baseline="central" font-family="Inter,sans-serif" font-size="19" font-weight="800" fill="#ffffff" letter-spacing="-0.8">CX</text></svg>
+          <span style="font-weight:700;font-size:18px;color:#fff;letter-spacing:-.3px">Cypher<span style="color:#2A7DE1">X</span></span>
+        </a>
+        <p class="footer-blurb">A full-service IT solutions company delivering web development, automation, crypto infrastructure, forensics, and AI integration from Nairobi, Kenya.</p>
+        <div class="footer-socials"><a href="#" class="fsoc">𝕏</a><a href="#" class="fsoc">in</a><a href="#" class="fsoc">gh</a><a href="#" class="fsoc">▶</a></div>
+      </div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">IT Projects</a></li><li><a href="services.html">Web Dev</a></li><li><a href="services.html">Crypto & P2P</a></li><li><a href="services.html">Forensics</a></li><li><a href="services.html">AI & Automation</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="blog.html">Blog</a></li><li><a href="projects.html">Projects</a></li><li><a href="contact.html">Contact</a></li><li><a href="careers.html">Careers</a></li></ul></div>
+      <div class="footer-col"><h4>Account</h4><ul><li><a href="login.html">Login</a></li><li><a href="signup.html">Sign Up</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="#">Documentation</a></li><li><a href="mailto:hello@cypherx.co.ke">hello@cypherx.co.ke</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><div class="footer-copy">© 2025 CypherX. All rights reserved. Nairobi, Kenya.</div><div class="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div></div>
+  </footer>
+</div>
+<script>
+
+function toggleMenu(){document.getElementById('mobMenu').classList.toggle('open');}
+const reveals=document.querySelectorAll('.reveal');const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting){el.target.classList.add('visible');obs.unobserve(el.target);}});},{threshold:.08});reveals.forEach(r=>obs.observe(r));
+</script>
+<script>
+// Lucide icons init
+(function initLucide(){
+  if(typeof lucide!=='undefined'){lucide.createIcons();}
+  else{document.addEventListener('DOMContentLoaded',function(){if(typeof lucide!=='undefined')lucide.createIcons();});}
+})();
+// Mobile menu
+function toggleMenu(){const m=document.getElementById('mobMenu');if(m)m.classList.toggle('open');}
+// Scroll reveal
+const _reveals=document.querySelectorAll('.reveal');
+const _obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');_obs.unobserve(e.target);}});},{threshold:0.08});
+_reveals.forEach(function(r){_obs.observe(r);});
+</script>
+</body>
+</html>

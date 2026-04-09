@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Pricing — CypherX</title>
+<style>
+/* ═══════════════════════════════════════════════════
+   CypherX Design System — shared.css
+   All pages import this file
+═══════════════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  --black:  #080808;
+  --black2: #0f0f0f;
+  --black3: #161616;
+  --black4: #1e1e1e;
+  --accent: #2A7DE1;
+  --accent2:#4E9AFF;
+  --accent-dim:rgba(42,125,225,0.10);
+  --accent-border:rgba(42,125,225,0.22);
+  --text:  #e8e2da;
+  --text2: #9a8f85;
+  --text3: #524840;
+  --border:rgba(255,255,255,0.07);
+  --font:  'Inter',ui-sans-serif,system-ui,sans-serif;
+  --glow:  0 0 50px rgba(42,125,225,0.18);
+  --glow2: 0 0 100px rgba(42,125,225,0.12);
+  --r: 12px;
+  --ease:  cubic-bezier(0.4,0,0.2,1);
+}
+
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+html  { scroll-behavior:smooth; }
+body  { font-family:var(--font); background:var(--black); color:var(--text); overflow-x:hidden; line-height:1.6; -webkit-font-smoothing:antialiased; }
+body::after { content:''; position:fixed; inset:0; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E"); opacity:.022; pointer-events:none; z-index:9999; }
+::-webkit-scrollbar { width:5px; } ::-webkit-scrollbar-track { background:var(--black); } ::-webkit-scrollbar-thumb { background:var(--accent); border-radius:4px; }
+
+/* ── NAV ── */
+nav { position:fixed; top:0; left:0; right:0; z-index:200; display:flex; align-items:center; justify-content:space-between; padding:0 5%; height:70px; background:rgba(8,8,8,.95); backdrop-filter:blur(24px); border-bottom:1px solid var(--border); }
+.logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+.logo-text { font-weight:700; font-size:18px; color:#fff; letter-spacing:-.3px; }
+.logo-text span { color:var(--accent); }
+.nav-links { display:flex; align-items:center; gap:28px; list-style:none; }
+.nav-links a { font-size:13px; font-weight:500; color:var(--text2); text-decoration:none; transition:color .2s; }
+.nav-links a:hover, .nav-links a.active { color:#fff; }
+.nav-links a.active { color:var(--accent); }
+.nav-cta { background:var(--accent)!important; color:#fff!important; padding:8px 20px!important; border-radius:6px; font-weight:600!important; box-shadow:0 0 20px rgba(42,125,225,.35); transition:all .2s!important; }
+.nav-cta:hover { background:var(--accent2)!important; box-shadow:0 0 35px rgba(42,125,225,.55)!important; }
+.hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:4px; }
+.hamburger span { display:block; width:22px; height:2px; background:var(--text2); border-radius:2px; transition:.3s; }
+.mobile-menu { display:none; position:fixed; top:70px; left:0; right:0; background:rgba(8,8,8,.98); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); padding:24px 5%; z-index:190; flex-direction:column; }
+.mobile-menu.open { display:flex; }
+.mobile-menu a { font-size:15px; font-weight:500; color:var(--text2); text-decoration:none; padding:15px 0; border-bottom:1px solid var(--border); transition:color .2s; }
+.mobile-menu a:last-child { border-bottom:none; }
+.mobile-menu a:hover { color:var(--accent); }
+
+/* ── UTILS ── */
+.page-wrap { padding-top:70px; }
+section { padding:100px 5%; }
+.eyebrow { display:inline-flex; align-items:center; gap:10px; font-size:11px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
+.eyebrow::before { content:''; display:block; width:24px; height:2px; background:var(--accent); }
+.sec-title { font-size:clamp(28px,3.8vw,50px); font-weight:800; color:#fff; line-height:1.1; letter-spacing:-1.5px; margin-bottom:16px; }
+.sec-sub { font-size:15.5px; font-weight:400; color:var(--text2); max-width:540px; line-height:1.75; }
+.sec-hdr { margin-bottom:60px; }
+.sec-hdr.center { text-align:center; }
+.sec-hdr.center .eyebrow { justify-content:center; }
+.sec-hdr.center .sec-sub { margin:0 auto; }
+.btn-primary { display:inline-flex; align-items:center; gap:8px; background:var(--accent); color:#fff; font-family:var(--font); font-weight:600; font-size:13.5px; padding:12px 28px; border-radius:7px; text-decoration:none; border:none; cursor:pointer; transition:all .25s var(--ease); box-shadow:0 0 30px rgba(42,125,225,.28); }
+.btn-primary:hover { background:var(--accent2); box-shadow:0 0 50px rgba(42,125,225,.48); transform:translateY(-2px); }
+.btn-outline { display:inline-flex; align-items:center; gap:8px; background:transparent; color:var(--text); font-family:var(--font); font-weight:600; font-size:13.5px; padding:11px 28px; border-radius:7px; text-decoration:none; border:1px solid rgba(255,255,255,.14); cursor:pointer; transition:all .25s var(--ease); }
+.btn-outline:hover { border-color:var(--accent); color:var(--accent); transform:translateY(-2px); }
+.btn-sm { padding:8px 18px; font-size:12.5px; }
+.reveal { opacity:0; transform:translateY(24px); transition:opacity .6s var(--ease),transform .6s var(--ease); }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.d1{transition-delay:.07s} .d2{transition-delay:.14s} .d3{transition-delay:.21s} .d4{transition-delay:.28s}
+
+/* ── PAGE HERO (inner pages) ── */
+.page-hero { padding:120px 5% 80px; position:relative; overflow:hidden; border-bottom:1px solid var(--border); }
+.page-hero-bg { position:absolute; inset:0; background-image:repeating-linear-gradient(-55deg,transparent 0px,transparent 40px,rgba(42,125,225,.014) 40px,rgba(42,125,225,.014) 41px); pointer-events:none; }
+.page-hero-orb { position:absolute; width:600px; height:600px; background:radial-gradient(circle,#1a4a8a 0%,transparent 65%); top:-300px; right:-200px; border-radius:50%; filter:blur(100px); opacity:.15; }
+.page-hero-content { position:relative; z-index:1; max-width:700px; }
+.breadcrumb { display:flex; align-items:center; gap:8px; font-size:12px; color:var(--text3); margin-bottom:20px; }
+.breadcrumb a { color:var(--text3); text-decoration:none; transition:color .2s; }
+.breadcrumb a:hover { color:var(--accent); }
+.breadcrumb span { color:var(--text3); }
+.page-title { font-size:clamp(36px,5vw,68px); font-weight:800; color:#fff; line-height:1.05; letter-spacing:-2px; margin-bottom:20px; }
+.page-title em { font-style:normal; color:var(--accent); }
+.page-desc { font-size:17px; color:var(--text2); line-height:1.75; max-width:560px; }
+
+/* ── CARDS ── */
+.card { background:var(--black3); border:1px solid var(--border); border-radius:var(--r); transition:all .3s var(--ease); position:relative; overflow:hidden; }
+.card::after { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,var(--accent),transparent); opacity:0; transition:opacity .3s; }
+.card:hover { border-color:var(--accent-border); background:var(--black4); transform:translateY(-4px); box-shadow:var(--glow); }
+.card:hover::after { opacity:1; }
+.card.featured { border-color:var(--accent-border); background:linear-gradient(135deg,rgba(42,125,225,.07),rgba(42,125,225,.02)); }
+
+/* ── FORM ELEMENTS ── */
+.fg { display:flex; flex-direction:column; gap:5px; margin-bottom:13px; }
+.fg label { font-size:10.5px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:var(--text3); }
+.fg input, .fg select, .fg textarea { background:rgba(0,0,0,.4); border:1px solid var(--border); border-radius:8px; padding:11px 14px; color:var(--text); font-family:var(--font); font-size:13.5px; outline:none; resize:none; width:100%; transition:all .2s; }
+.fg input::placeholder, .fg textarea::placeholder { color:var(--text3); }
+.fg input:focus, .fg select:focus, .fg textarea:focus { border-color:var(--accent); background:rgba(42,125,225,.04); box-shadow:0 0 0 3px rgba(42,125,225,.1); }
+.fg select { appearance:none; cursor:pointer; }
+.fg select option { background:#1e1e1e; color:var(--text); }
+
+/* ── PILL / TAG ── */
+.tag { display:inline-flex; align-items:center; font-size:10px; font-weight:600; letter-spacing:.8px; text-transform:uppercase; color:var(--accent); padding:3px 9px; border:1px solid var(--accent-border); border-radius:3px; background:var(--accent-dim); }
+.tag-gray { color:var(--text2); border-color:rgba(255,255,255,.1); background:rgba(255,255,255,.04); }
+
+/* ── FOOTER ── */
+footer { background:var(--black2); border-top:1px solid var(--border); padding:60px 5% 26px; }
+.footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:44px; margin-bottom:44px; }
+.footer-blurb { font-size:13px; color:var(--text3); line-height:1.7; max-width:250px; margin:13px 0 20px; }
+.footer-socials { display:flex; gap:9px; }
+.fsoc { width:33px; height:33px; background:var(--black3); border:1px solid var(--border); border-radius:6px; display:flex; align-items:center; justify-content:center; color:var(--text3); text-decoration:none; font-size:12px; transition:all .2s; }
+.fsoc:hover { border-color:var(--accent); color:var(--accent); background:var(--accent-dim); }
+.footer-col h4 { font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#fff; margin-bottom:14px; }
+.footer-col ul { list-style:none; display:flex; flex-direction:column; gap:9px; }
+.footer-col ul li a { font-size:13px; color:var(--text3); text-decoration:none; transition:color .2s; }
+.footer-col ul li a:hover { color:var(--accent); }
+.footer-bottom { display:flex; justify-content:space-between; align-items:center; padding-top:20px; border-top:1px solid var(--border); flex-wrap:wrap; gap:12px; }
+.footer-copy { font-size:12px; color:var(--text3); }
+.footer-legal { display:flex; gap:20px; }
+.footer-legal a { font-size:12px; color:var(--text3); text-decoration:none; transition:color .2s; }
+.footer-legal a:hover { color:var(--text2); }
+
+/* ── CTA BAND ── */
+.cta-band { padding:100px 5%; text-align:center; background:var(--black2); position:relative; overflow:hidden; }
+.cta-band::before { content:''; position:absolute; top:-120px; left:50%; transform:translateX(-50%); width:800px; height:400px; background:radial-gradient(ellipse,rgba(42,125,225,.08),transparent); pointer-events:none; }
+.cta-btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px) { .footer-grid { grid-template-columns:1fr 1fr; } }
+@media(max-width:720px) { .nav-links { display:none; } .hamburger { display:flex; } section { padding:70px 5%; } .footer-grid { grid-template-columns:1fr; } }
+
+</style>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+.toggle-wrap{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:48px}
+.toggle-label{font-size:13px;font-weight:600;color:var(--text2)}
+.toggle-label.active{color:#fff}
+.toggle-track{position:relative;width:44px;height:24px;background:var(--black4);border:1px solid var(--border);border-radius:12px;cursor:pointer;transition:background .2s}
+.toggle-track.on{background:var(--accent)}
+.toggle-knob{position:absolute;top:3px;left:3px;width:16px;height:16px;background:#fff;border-radius:50%;transition:transform .2s}
+.toggle-track.on .toggle-knob{transform:translateX(20px)}
+.save-badge{background:rgba(76,175,125,.15);color:#4caf7d;border:1px solid rgba(76,175,125,.25);font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 10px;border-radius:20px}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:20px}
+.price-card{background:var(--black3);border:1px solid var(--border);border-radius:16px;padding:36px;position:relative;overflow:hidden;transition:all .3s var(--ease)}
+.price-card:hover{border-color:var(--accent-border);transform:translateY(-4px)}
+.price-card.featured{border-color:var(--accent);background:linear-gradient(160deg,rgba(42,125,225,.07),var(--black3));box-shadow:var(--glow)}
+.featured-badge{position:absolute;top:16px;right:16px;background:var(--accent);color:#fff;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:4px 10px;border-radius:4px}
+.price-tier{font-size:10.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.price-amount{font-size:44px;font-weight:800;color:#fff;letter-spacing:-2px;line-height:1;margin-bottom:4px}
+.price-amount small{font-size:16px;font-weight:400;color:var(--text2);letter-spacing:0}
+.price-cycle{font-size:13px;color:var(--text3);margin-bottom:16px}
+.price-desc{font-size:13px;color:var(--text2);margin-bottom:24px;line-height:1.65;min-height:60px}
+.price-feats{list-style:none;margin-bottom:28px;display:flex;flex-direction:column;gap:10px}
+.price-feats li{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:var(--text2)}
+.pf-check{color:var(--accent);flex-shrink:0;margin-top:1px}
+.pf-x{color:var(--text3);flex-shrink:0;margin-top:1px}
+.price-feats li.dim{color:var(--text3)}
+.faq-list{display:flex;flex-direction:column;gap:2px}
+.faq-item{background:var(--black3);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;cursor:pointer;font-size:15px;font-weight:600;color:#fff}
+.faq-q:hover{color:var(--accent)}
+.faq-arr{color:var(--text3);transition:transform .3s;font-size:18px}
+.faq-item.open .faq-arr{transform:rotate(90deg);color:var(--accent)}
+.faq-a{display:none;padding:0 24px 20px;font-size:14px;color:var(--text2);line-height:1.75}
+.faq-item.open .faq-a{display:block}
+.compare-table{width:100%;border-collapse:collapse;margin-top:8px}
+.compare-table th{text-align:left;padding:14px 16px;font-size:10.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);border-bottom:1px solid var(--border)}
+.compare-table th.acc{color:var(--accent)}
+.compare-table td{padding:14px 16px;font-size:13.5px;font-weight:500;color:var(--text2);border-bottom:1px solid var(--border)}
+.compare-table td:first-child{color:var(--text);font-weight:500}
+.compare-table td.yes{color:#4caf7d;font-weight:600}
+.compare-table td.no{color:var(--text3)}
+.compare-table td.acc{color:var(--accent);font-weight:600}
+.compare-table tr:last-child td{border-bottom:none}
+.compare-table tr:hover td{background:rgba(255,255,255,.02)}
+@media(max-width:900px){.pricing-grid{grid-template-columns:1fr;max-width:420px;margin:0 auto 20px}}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <a href="index.html" class="logo">
+    <svg width="38" height="44" viewBox="0 0 64 74" fill="none"><polygon points="32,3 59,18 59,56 32,71 5,56 5,18" fill="#2A7DE1" opacity="0.18"/><polygon points="32,3 59,18 59,56 32,71 5,56 5,18" stroke="#2A7DE1" stroke-width="2.8" stroke-linejoin="round"/><polygon points="32,14 50,24 50,50 32,60 14,50 14,24" stroke="#2A7DE1" stroke-width="0.9" stroke-linejoin="round" opacity="0.45"/><text x="32" y="38" text-anchor="middle" dominant-baseline="central" font-family="Inter,sans-serif" font-size="19" font-weight="800" fill="#ffffff" letter-spacing="-0.8">CX</text></svg>
+    <span class="logo-text">Cypher<span>X</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="services.html">Services</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="pricing.html" class="active">Pricing</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="contact.html" class="nav-cta">Get in Touch</a></li>
+  </ul>
+  <button class="hamburger" id="ham" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobMenu">
+  <a href="services.html" onclick="toggleMenu()">Services</a><a href="projects.html" onclick="toggleMenu()">Projects</a><a href="pricing.html" onclick="toggleMenu()">Pricing</a><a href="about.html" onclick="toggleMenu()">About</a><a href="blog.html" onclick="toggleMenu()">Blog</a><a href="contact.html" onclick="toggleMenu()">Get in Touch</a>
+</div>
+
+<div class="page-wrap">
+  <div class="page-hero">
+    <div class="page-hero-bg"></div><div class="page-hero-orb"></div>
+    <div class="page-hero-content" style="text-align:center;max-width:100%">
+      <div class="eyebrow" style="justify-content:center">Transparent Pricing</div>
+      <h1 class="page-title" style="font-size:clamp(36px,5vw,62px)">Simple, honest<br/><em>project pricing</em></h1>
+      <p class="page-desc" style="margin:0 auto;text-align:center">No hidden fees. No vague retainers. Every engagement is scoped clearly upfront — you know exactly what you're paying for before a single line of code is written.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-hdr center reveal">
+      <div class="eyebrow">Engagement Models</div>
+      <h2 class="sec-title">Choose how you work with us</h2>
+      <p class="sec-sub">Whether you need a one-off build or ongoing partnership, we have a model that fits.</p>
+    </div>
+    <div class="toggle-wrap">
+      <span class="toggle-label active" id="lbl-once">One-Time Projects</span>
+      <div class="toggle-track" id="billingToggle" onclick="toggleBilling()"><div class="toggle-knob"></div></div>
+      <span class="toggle-label" id="lbl-retainer">Monthly Retainer</span>
+      <span class="save-badge">Save 20%</span>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card reveal d1">
+        <div class="price-tier">Starter</div>
+        <div class="price-amount" id="p1">KES 15K<small>+</small></div>
+        <div class="price-cycle" id="c1">Per project · Single engagement</div>
+        <p class="price-desc">Perfect for simple websites, landing pages, small automations, or standalone database work.</p>
+        <ul class="price-feats">
+          <li><i data-lucide="check" class="pf-check" style="width:14px;height:14px"></i>Up to 5 pages / modules</li>
+          <li><i data-lucide="check" class="pf-check" style="width:14px;height:14px"></i>Scoped requirements doc</li>
+          <li><i data-lucide="check" class="pf-check" style="width:14px;height:14px"></i>1 round of revisions</li>
+          <li><i data-lucide="check" class="pf-check" style="width:14px;height:14px"></i>Handover documentation</li>
+          <li class="dim"><i data-lucide="x" class="pf-x" style="width:14px;height:14px"></i>Ongoing support</li>
+          <li class="dim"><i data-lucide="x" class="pf-x" style="width:14px;height:14px"></i>Priority response</li>
+        </ul>
+        <a href="contact.html" class="btn-outline" style="width:100%;justify-content:center">Get a Quote</a>
+      </div>
+      <div class="price-card featured reveal d2">
+        <div class="featured-badge">Most Popular</div>
+        <div class="price-tier">Professional</div>
+        <div class="price-amount" id="p2">KES 45K<small>+</small></div>
+        <div class="price-cycle" id="c2">Per project · Includes 30-day support</div>
+        <p class="price-desc">For full web applications, automation suites, forensic investigations, or complex integrations with multiple systems.</p>
+        <ul class="price-feats">
+          <li><i data-lucide="check" class="pf-check" style="width:14px;height:14px"></i>Unlimited scope (clearly defined)</li>
+          <li><i data-lucide="check" class="pf-check" style="width:14px;height:14px"></i>Full technical architecture</li>
+          <li><i data-lucide="check" class="pf-check" style="width:14px;height:14px"></i>3 rounds of revisions</li>
+          <li><i data-lucide="check" class="pf-check" style="width:14px;height:14px"></i>30 days post-launch support</li>
+          <li><i data-lucide="check" class="pf-check" style="width:14px;height:14px"></i>Deployment assistance</li>
+          <li><i data-lucide="check" class="pf-check" style="width:14px;height:14px"></i>Full documentation</li>
+        </ul>
+        <a href="contact.html" class="btn-primary" style="width:100%;justify-content:center">Start a Project</a>
+      </div>
+      <div class="price-card reveal d3">
+        <div class="price-tier">Enterprise</div>
+        <div class="price-amount">Custom</div>
+        <div class="price-cycle">Negotiated · Multi-project or long-term</div>
+        <p class="price-desc">For organisations needing ongoing technical partnership, multi-system projects, or dedicated capacity across multiple service areas.</p>
+        <ul class="price-feats">
+          <li><i data-lucide="check" class="pf-check" style="width:14px;height:14px"></i>Dedicated engagement manager</li>
+          <li><i data-lucide="check" class="pf-check" style="width:14px;height:14px"></i>SLA-backed response times</li>
+          <li><i data-lucide="check" class="pf-check" style="width:14px;height:14px"></i>Multi-service capability</li>
+          <li><i data-lucide="check" class="pf-check" style="width:14px;height:14px"></i>Monthly reporting</li>
+          <li><i data-lucide="check" class="pf-check" style="width:14px;height:14px"></i>Staff training included</li>
+          <li><i data-lucide="check" class="pf-check" style="width:14px;height:14px"></i>Priority 24/7 access</li>
+        </ul>
+        <a href="contact.html" class="btn-outline" style="width:100%;justify-content:center">Talk to Us</a>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:12.5px;color:var(--text3);margin-top:12px">All prices in KES. VAT may apply. <a href="contact.html" style="color:var(--accent);text-decoration:none">Contact us</a> for exact quotes based on your scope.</p>
+  </section>
+
+  <!-- COMPARE -->
+  <section style="background:var(--black2)">
+    <div class="sec-hdr center reveal">
+      <div class="eyebrow">Compare Plans</div>
+      <h2 class="sec-title">What's included</h2>
+    </div>
+    <div class="reveal" style="background:var(--black3);border:1px solid var(--border);border-radius:16px;overflow:hidden">
+      <table class="compare-table">
+        <thead><tr><th>Feature</th><th>Starter</th><th class="acc">Professional</th><th>Enterprise</th></tr></thead>
+        <tbody>
+          <tr><td>Project scoping doc</td><td class="yes">✓</td><td class="acc">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Revision rounds</td><td>1</td><td class="acc">3</td><td>Unlimited</td></tr>
+          <tr><td>Post-launch support</td><td class="no">—</td><td class="acc">30 days</td><td>Ongoing</td></tr>
+          <tr><td>Deployment assistance</td><td class="no">—</td><td class="acc">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Full documentation</td><td class="no">—</td><td class="acc">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Priority response</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+          <tr><td>SLA guarantee</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+          <tr><td>Staff training</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+          <tr><td>M-Pesa payment accepted</td><td class="yes">✓</td><td class="acc">✓</td><td class="yes">✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="sec-hdr reveal">
+      <div class="eyebrow">Common Questions</div>
+      <h2 class="sec-title">Pricing FAQ</h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item open"><div class="faq-q" onclick="toggleFaq(this)">How do you price projects? <span class="faq-arr">›</span></div><p class="faq-a">We price based on scope, complexity, and time. After an initial conversation, we produce a written proposal with a fixed price — not an hourly rate. You always know the total before we start.</p></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Do you accept M-Pesa? <span class="faq-arr">›</span></div><p class="faq-a">Yes. We accept M-Pesa (Paybill and Send Money), bank transfer, and card payments. Payment schedules are agreed in the proposal — typically 50% upfront, 50% on delivery.</p></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What if the scope changes mid-project? <span class="faq-arr">›</span></div><p class="faq-a">Any scope changes are documented as a change request with a revised cost estimate before work proceeds. We never surprise you with an invoice for work we didn't agree on.</p></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Can I get an exact quote before committing? <span class="faq-arr">›</span></div><p class="faq-a">Absolutely. Just fill in the contact form with your requirements and we'll produce a detailed written quote at no charge. No commitment required.</p></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Do you offer discounts for NGOs or startups? <span class="faq-arr">›</span></div><p class="faq-a">We consider projects on a case-by-case basis. If your organisation is doing meaningful work and budget is genuinely tight, reach out — we're open to conversations.</p></div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <div class="eyebrow reveal" style="justify-content:center">Get Your Quote</div>
+    <h2 class="sec-title reveal">Not sure what you need?</h2>
+    <p class="sec-sub reveal" style="margin:0 auto 32px">Tell us what you're trying to build and we'll respond with a clear scope and price — no obligation.</p>
+    <div class="cta-btns reveal"><a href="contact.html" class="btn-primary">Request a Quote</a><a href="services.html" class="btn-outline">Explore Services</a></div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" style="display:inline-flex;align-items:center;gap:10px;margin-bottom:13px;text-decoration:none">
+          <svg width="30" height="35" viewBox="0 0 64 74" fill="none"><polygon points="32,3 59,18 59,56 32,71 5,56 5,18" fill="#2A7DE1" opacity="0.18"/><polygon points="32,3 59,18 59,56 32,71 5,56 5,18" stroke="#2A7DE1" stroke-width="2.8" stroke-linejoin="round"/><polygon points="32,14 50,24 50,50 32,60 14,50 14,24" stroke="#2A7DE1" stroke-width="0.9" stroke-linejoin="round" opacity="0.45"/><text x="32" y="38" text-anchor="middle" dominant-baseline="central" font-family="Inter,sans-serif" font-size="19" font-weight="800" fill="#ffffff" letter-spacing="-0.8">CX</text></svg>
+          <span style="font-weight:700;font-size:18px;color:#fff;letter-spacing:-.3px">Cypher<span style="color:#2A7DE1">X</span></span>
+        </a>
+        <p class="footer-blurb">A full-service IT solutions company delivering web development, automation, crypto infrastructure, forensics, and AI integration from Nairobi, Kenya.</p>
+        <div class="footer-socials"><a href="#" class="fsoc">𝕏</a><a href="#" class="fsoc">in</a><a href="#" class="fsoc">gh</a><a href="#" class="fsoc">▶</a></div>
+      </div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">IT Projects</a></li><li><a href="services.html">Web Dev</a></li><li><a href="services.html">Crypto & P2P</a></li><li><a href="services.html">Forensics</a></li><li><a href="services.html">AI & Automation</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="blog.html">Blog</a></li><li><a href="projects.html">Projects</a></li><li><a href="contact.html">Contact</a></li><li><a href="careers.html">Careers</a></li></ul></div>
+      <div class="footer-col"><h4>Account</h4><ul><li><a href="login.html">Login</a></li><li><a href="signup.html">Sign Up</a></li><li><a href="pricing.html" class="active">Pricing</a></li><li><a href="#">Documentation</a></li><li><a href="mailto:hello@cypherx.co.ke">hello@cypherx.co.ke</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><div class="footer-copy">© 2025 CypherX. All rights reserved. Nairobi, Kenya.</div><div class="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div></div>
+  </footer>
+</div>
+
+<script>
+
+function toggleMenu(){document.getElementById('mobMenu').classList.toggle('open');}
+function toggleFaq(el){const item=el.closest('.faq-item');document.querySelectorAll('.faq-item').forEach(i=>{if(i!==item)i.classList.remove('open');});item.classList.toggle('open');}
+let isRetainer=false;
+function toggleBilling(){
+  isRetainer=!isRetainer;
+  const track=document.getElementById('billingToggle');
+  track.classList.toggle('on',isRetainer);
+  document.getElementById('lbl-once').classList.toggle('active',!isRetainer);
+  document.getElementById('lbl-retainer').classList.toggle('active',isRetainer);
+  document.getElementById('p1').innerHTML=isRetainer?'KES 10K<small>/mo</small>':'KES 15K<small>+</small>';
+  document.getElementById('c1').textContent=isRetainer?'Per month · 3-month minimum':'Per project · Single engagement';
+  document.getElementById('p2').innerHTML=isRetainer?'KES 35K<small>/mo</small>':'KES 45K<small>+</small>';
+  document.getElementById('c2').textContent=isRetainer?'Per month · Includes all support':'Per project · Includes 30-day support';
+}
+const reveals=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting){el.target.classList.add('visible');obs.unobserve(el.target);}});},{threshold:.08});
+reveals.forEach(r=>obs.observe(r));
+</script>
+<script>
+// Lucide icons init
+(function initLucide(){
+  if(typeof lucide!=='undefined'){lucide.createIcons();}
+  else{document.addEventListener('DOMContentLoaded',function(){if(typeof lucide!=='undefined')lucide.createIcons();});}
+})();
+// Mobile menu
+function toggleMenu(){const m=document.getElementById('mobMenu');if(m)m.classList.toggle('open');}
+// Scroll reveal
+const _reveals=document.querySelectorAll('.reveal');
+const _obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');_obs.unobserve(e.target);}});},{threshold:0.08});
+_reveals.forEach(function(r){_obs.observe(r);});
+</script>
+</body>
+</html>

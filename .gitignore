@@ -1,0 +1,31 @@
+# Environment & secrets
+.env
+.env.local
+.env.production
+
+# Dependencies
+/vendor/
+
+# Logs
+/logs/*.log
+
+# Uploads (user files — don't commit)
+/uploads/documents/*
+/uploads/images/*
+/uploads/invoices/*
+!/uploads/documents/.gitkeep
+!/uploads/images/.gitkeep
+!/uploads/invoices/.gitkeep
+
+# OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# PHP cache
+*.cache
+/tmp/
+
+# Compiled assets
+*.min.js.map

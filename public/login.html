@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Login — CypherX</title>
+<style>
+/* ═══════════════════════════════════════════════════
+   CypherX Design System — shared.css
+   All pages import this file
+═══════════════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  --black:  #080808;
+  --black2: #0f0f0f;
+  --black3: #161616;
+  --black4: #1e1e1e;
+  --accent: #2A7DE1;
+  --accent2:#4E9AFF;
+  --accent-dim:rgba(42,125,225,0.10);
+  --accent-border:rgba(42,125,225,0.22);
+  --text:  #e8e2da;
+  --text2: #9a8f85;
+  --text3: #524840;
+  --border:rgba(255,255,255,0.07);
+  --font:  'Inter',ui-sans-serif,system-ui,sans-serif;
+  --glow:  0 0 50px rgba(42,125,225,0.18);
+  --glow2: 0 0 100px rgba(42,125,225,0.12);
+  --r: 12px;
+  --ease:  cubic-bezier(0.4,0,0.2,1);
+}
+
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+html  { scroll-behavior:smooth; }
+body  { font-family:var(--font); background:var(--black); color:var(--text); overflow-x:hidden; line-height:1.6; -webkit-font-smoothing:antialiased; }
+body::after { content:''; position:fixed; inset:0; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E"); opacity:.022; pointer-events:none; z-index:9999; }
+::-webkit-scrollbar { width:5px; } ::-webkit-scrollbar-track { background:var(--black); } ::-webkit-scrollbar-thumb { background:var(--accent); border-radius:4px; }
+
+/* ── NAV ── */
+nav { position:fixed; top:0; left:0; right:0; z-index:200; display:flex; align-items:center; justify-content:space-between; padding:0 5%; height:70px; background:rgba(8,8,8,.95); backdrop-filter:blur(24px); border-bottom:1px solid var(--border); }
+.logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+.logo-text { font-weight:700; font-size:18px; color:#fff; letter-spacing:-.3px; }
+.logo-text span { color:var(--accent); }
+.nav-links { display:flex; align-items:center; gap:28px; list-style:none; }
+.nav-links a { font-size:13px; font-weight:500; color:var(--text2); text-decoration:none; transition:color .2s; }
+.nav-links a:hover, .nav-links a.active { color:#fff; }
+.nav-links a.active { color:var(--accent); }
+.nav-cta { background:var(--accent)!important; color:#fff!important; padding:8px 20px!important; border-radius:6px; font-weight:600!important; box-shadow:0 0 20px rgba(42,125,225,.35); transition:all .2s!important; }
+.nav-cta:hover { background:var(--accent2)!important; box-shadow:0 0 35px rgba(42,125,225,.55)!important; }
+.hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:4px; }
+.hamburger span { display:block; width:22px; height:2px; background:var(--text2); border-radius:2px; transition:.3s; }
+.mobile-menu { display:none; position:fixed; top:70px; left:0; right:0; background:rgba(8,8,8,.98); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); padding:24px 5%; z-index:190; flex-direction:column; }
+.mobile-menu.open { display:flex; }
+.mobile-menu a { font-size:15px; font-weight:500; color:var(--text2); text-decoration:none; padding:15px 0; border-bottom:1px solid var(--border); transition:color .2s; }
+.mobile-menu a:last-child { border-bottom:none; }
+.mobile-menu a:hover { color:var(--accent); }
+
+/* ── UTILS ── */
+.page-wrap { padding-top:70px; }
+section { padding:100px 5%; }
+.eyebrow { display:inline-flex; align-items:center; gap:10px; font-size:11px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
+.eyebrow::before { content:''; display:block; width:24px; height:2px; background:var(--accent); }
+.sec-title { font-size:clamp(28px,3.8vw,50px); font-weight:800; color:#fff; line-height:1.1; letter-spacing:-1.5px; margin-bottom:16px; }
+.sec-sub { font-size:15.5px; font-weight:400; color:var(--text2); max-width:540px; line-height:1.75; }
+.sec-hdr { margin-bottom:60px; }
+.sec-hdr.center { text-align:center; }
+.sec-hdr.center .eyebrow { justify-content:center; }
+.sec-hdr.center .sec-sub { margin:0 auto; }
+.btn-primary { display:inline-flex; align-items:center; gap:8px; background:var(--accent); color:#fff; font-family:var(--font); font-weight:600; font-size:13.5px; padding:12px 28px; border-radius:7px; text-decoration:none; border:none; cursor:pointer; transition:all .25s var(--ease); box-shadow:0 0 30px rgba(42,125,225,.28); }
+.btn-primary:hover { background:var(--accent2); box-shadow:0 0 50px rgba(42,125,225,.48); transform:translateY(-2px); }
+.btn-outline { display:inline-flex; align-items:center; gap:8px; background:transparent; color:var(--text); font-family:var(--font); font-weight:600; font-size:13.5px; padding:11px 28px; border-radius:7px; text-decoration:none; border:1px solid rgba(255,255,255,.14); cursor:pointer; transition:all .25s var(--ease); }
+.btn-outline:hover { border-color:var(--accent); color:var(--accent); transform:translateY(-2px); }
+.btn-sm { padding:8px 18px; font-size:12.5px; }
+.reveal { opacity:0; transform:translateY(24px); transition:opacity .6s var(--ease),transform .6s var(--ease); }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.d1{transition-delay:.07s} .d2{transition-delay:.14s} .d3{transition-delay:.21s} .d4{transition-delay:.28s}
+
+/* ── PAGE HERO (inner pages) ── */
+.page-hero { padding:120px 5% 80px; position:relative; overflow:hidden; border-bottom:1px solid var(--border); }
+.page-hero-bg { position:absolute; inset:0; background-image:repeating-linear-gradient(-55deg,transparent 0px,transparent 40px,rgba(42,125,225,.014) 40px,rgba(42,125,225,.014) 41px); pointer-events:none; }
+.page-hero-orb { position:absolute; width:600px; height:600px; background:radial-gradient(circle,#1a4a8a 0%,transparent 65%); top:-300px; right:-200px; border-radius:50%; filter:blur(100px); opacity:.15; }
+.page-hero-content { position:relative; z-index:1; max-width:700px; }
+.breadcrumb { display:flex; align-items:center; gap:8px; font-size:12px; color:var(--text3); margin-bottom:20px; }
+.breadcrumb a { color:var(--text3); text-decoration:none; transition:color .2s; }
+.breadcrumb a:hover { color:var(--accent); }
+.breadcrumb span { color:var(--text3); }
+.page-title { font-size:clamp(36px,5vw,68px); font-weight:800; color:#fff; line-height:1.05; letter-spacing:-2px; margin-bottom:20px; }
+.page-title em { font-style:normal; color:var(--accent); }
+.page-desc { font-size:17px; color:var(--text2); line-height:1.75; max-width:560px; }
+
+/* ── CARDS ── */
+.card { background:var(--black3); border:1px solid var(--border); border-radius:var(--r); transition:all .3s var(--ease); position:relative; overflow:hidden; }
+.card::after { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,var(--accent),transparent); opacity:0; transition:opacity .3s; }
+.card:hover { border-color:var(--accent-border); background:var(--black4); transform:translateY(-4px); box-shadow:var(--glow); }
+.card:hover::after { opacity:1; }
+.card.featured { border-color:var(--accent-border); background:linear-gradient(135deg,rgba(42,125,225,.07),rgba(42,125,225,.02)); }
+
+/* ── FORM ELEMENTS ── */
+.fg { display:flex; flex-direction:column; gap:5px; margin-bottom:13px; }
+.fg label { font-size:10.5px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:var(--text3); }
+.fg input, .fg select, .fg textarea { background:rgba(0,0,0,.4); border:1px solid var(--border); border-radius:8px; padding:11px 14px; color:var(--text); font-family:var(--font); font-size:13.5px; outline:none; resize:none; width:100%; transition:all .2s; }
+.fg input::placeholder, .fg textarea::placeholder { color:var(--text3); }
+.fg input:focus, .fg select:focus, .fg textarea:focus { border-color:var(--accent); background:rgba(42,125,225,.04); box-shadow:0 0 0 3px rgba(42,125,225,.1); }
+.fg select { appearance:none; cursor:pointer; }
+.fg select option { background:#1e1e1e; color:var(--text); }
+
+/* ── PILL / TAG ── */
+.tag { display:inline-flex; align-items:center; font-size:10px; font-weight:600; letter-spacing:.8px; text-transform:uppercase; color:var(--accent); padding:3px 9px; border:1px solid var(--accent-border); border-radius:3px; background:var(--accent-dim); }
+.tag-gray { color:var(--text2); border-color:rgba(255,255,255,.1); background:rgba(255,255,255,.04); }
+
+/* ── FOOTER ── */
+footer { background:var(--black2); border-top:1px solid var(--border); padding:60px 5% 26px; }
+.footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:44px; margin-bottom:44px; }
+.footer-blurb { font-size:13px; color:var(--text3); line-height:1.7; max-width:250px; margin:13px 0 20px; }
+.footer-socials { display:flex; gap:9px; }
+.fsoc { width:33px; height:33px; background:var(--black3); border:1px solid var(--border); border-radius:6px; display:flex; align-items:center; justify-content:center; color:var(--text3); text-decoration:none; font-size:12px; transition:all .2s; }
+.fsoc:hover { border-color:var(--accent); color:var(--accent); background:var(--accent-dim); }
+.footer-col h4 { font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#fff; margin-bottom:14px; }
+.footer-col ul { list-style:none; display:flex; flex-direction:column; gap:9px; }
+.footer-col ul li a { font-size:13px; color:var(--text3); text-decoration:none; transition:color .2s; }
+.footer-col ul li a:hover { color:var(--accent); }
+.footer-bottom { display:flex; justify-content:space-between; align-items:center; padding-top:20px; border-top:1px solid var(--border); flex-wrap:wrap; gap:12px; }
+.footer-copy { font-size:12px; color:var(--text3); }
+.footer-legal { display:flex; gap:20px; }
+.footer-legal a { font-size:12px; color:var(--text3); text-decoration:none; transition:color .2s; }
+.footer-legal a:hover { color:var(--text2); }
+
+/* ── CTA BAND ── */
+.cta-band { padding:100px 5%; text-align:center; background:var(--black2); position:relative; overflow:hidden; }
+.cta-band::before { content:''; position:absolute; top:-120px; left:50%; transform:translateX(-50%); width:800px; height:400px; background:radial-gradient(ellipse,rgba(42,125,225,.08),transparent); pointer-events:none; }
+.cta-btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px) { .footer-grid { grid-template-columns:1fr 1fr; } }
+@media(max-width:720px) { .nav-links { display:none; } .hamburger { display:flex; } section { padding:70px 5%; } .footer-grid { grid-template-columns:1fr; } }
+
+</style>
+<style>
+.auth-page{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.auth-left{background:linear-gradient(160deg,var(--black2),var(--black));padding:60px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;border-right:1px solid var(--border)}
+.auth-left::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(-55deg,transparent 0,transparent 40px,rgba(42,125,225,.012) 40px,rgba(42,125,225,.012) 41px);pointer-events:none}
+.auth-left-orb{position:absolute;width:500px;height:500px;background:radial-gradient(circle,#0d2d5e 0%,transparent 65%);bottom:-200px;right:-200px;border-radius:50%;filter:blur(100px);opacity:.25}
+.auth-left-content{position:relative;z-index:1}
+.auth-tagline{font-size:clamp(24px,3vw,34px);font-weight:800;color:#fff;letter-spacing:-1px;line-height:1.25;margin:40px 0 16px}
+.auth-tagline em{font-style:normal;color:var(--accent)}
+.auth-tagline-sub{font-size:14.5px;color:var(--text2);line-height:1.75}
+.auth-feature-list{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:40px}
+.auth-feature-list li{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--text2)}
+.auth-feature-list li::before{content:'';width:6px;height:6px;background:var(--accent);border-radius:50%;flex-shrink:0}
+.auth-right{padding:60px;display:flex;flex-direction:column;justify-content:center;align-items:center;background:var(--black)}
+.auth-form-wrap{width:100%;max-width:400px}
+.auth-form-title{font-size:26px;font-weight:800;color:#fff;letter-spacing:-.6px;margin-bottom:6px}
+.auth-form-sub{font-size:13.5px;color:var(--text2);margin-bottom:32px}
+.auth-divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--text3);font-size:12px}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.social-auth{display:flex;gap:10px;margin-bottom:4px}
+.social-auth-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;background:var(--black3);border:1px solid var(--border);border-radius:8px;color:var(--text2);font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;transition:all .2s}
+.social-auth-btn:hover{border-color:var(--accent-border);color:var(--text)}
+.auth-footer-links{display:flex;justify-content:space-between;align-items:center;margin-top:20px;font-size:13px;color:var(--text3)}
+.auth-footer-links a{color:var(--accent);text-decoration:none;transition:color .2s}
+.auth-footer-links a:hover{color:var(--accent2)}
+.forgot-link{display:block;text-align:right;font-size:12px;color:var(--text3);text-decoration:none;margin-top:-8px;margin-bottom:14px;transition:color .2s}
+.forgot-link:hover{color:var(--accent)}
+@media(max-width:768px){.auth-page{grid-template-columns:1fr}.auth-left{display:none}.auth-right{padding:100px 24px 40px}}
+</style>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+<nav id="nav" style="background:rgba(8,8,8,.98)">
+  <a href="index.html" class="logo">
+    <svg width="38" height="44" viewBox="0 0 64 74" fill="none"><polygon points="32,3 59,18 59,56 32,71 5,56 5,18" fill="#2A7DE1" opacity="0.18"/><polygon points="32,3 59,18 59,56 32,71 5,56 5,18" stroke="#2A7DE1" stroke-width="2.8" stroke-linejoin="round"/><polygon points="32,14 50,24 50,50 32,60 14,50 14,24" stroke="#2A7DE1" stroke-width="0.9" stroke-linejoin="round" opacity="0.45"/><text x="32" y="38" text-anchor="middle" dominant-baseline="central" font-family="Inter,sans-serif" font-size="19" font-weight="800" fill="#ffffff" letter-spacing="-0.8">CX</text></svg>
+    <span class="logo-text">Cypher<span>X</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="signup.html">Don't have an account?</a></li>
+    <li><a href="signup.html" class="nav-cta">Sign Up Free</a></li>
+  </ul>
+</nav>
+<div class="mobile-menu" id="mobMenu"></div>
+<div class="auth-page" style="padding-top:70px">
+  <div class="auth-left">
+    <div class="auth-left-orb"></div>
+    <a href="index.html" class="logo" style="position:relative;z-index:1">
+      <svg width="38" height="44" viewBox="0 0 64 74" fill="none"><polygon points="32,3 59,18 59,56 32,71 5,56 5,18" fill="#2A7DE1" opacity="0.18"/><polygon points="32,3 59,18 59,56 32,71 5,56 5,18" stroke="#2A7DE1" stroke-width="2.8" stroke-linejoin="round"/><polygon points="32,14 50,24 50,50 32,60 14,50 14,24" stroke="#2A7DE1" stroke-width="0.9" stroke-linejoin="round" opacity="0.45"/><text x="32" y="38" text-anchor="middle" dominant-baseline="central" font-family="Inter,sans-serif" font-size="19" font-weight="800" fill="#ffffff" letter-spacing="-0.8">CX</text></svg>
+      <span class="logo-text">Cypher<span>X</span></span>
+    </a>
+    <div class="auth-left-content">
+      <h2 class="auth-tagline">Welcome back to<br/><em>CypherX</em></h2>
+      <p class="auth-tagline-sub">Access your projects, track deliverables, and stay on top of your IT solutions — all from one place.</p>
+      <ul class="auth-feature-list">
+        <li>Manage active projects and deliverables</li>
+        <li>View invoices and payment history</li>
+        <li>Access shared documentation and reports</li>
+        <li>Direct messaging with your project team</li>
+      </ul>
+    </div>
+    <p style="font-size:12px;color:var(--text3);position:relative;z-index:1">© 2025 CypherX · Nairobi, Kenya</p>
+  </div>
+  <div class="auth-right">
+    <div class="auth-form-wrap">
+      <h1 class="auth-form-title">Sign in</h1>
+      <p class="auth-form-sub">Enter your credentials to access your account</p>
+      <div class="social-auth">
+        <button class="social-auth-btn" onclick="this.textContent='Coming soon'">𝔾 Google</button>
+        <button class="social-auth-btn" onclick="this.textContent='Coming soon'">in LinkedIn</button>
+      </div>
+      <div class="auth-divider">or continue with email</div>
+      <div id="loginForm">
+        <div class="fg"><label>Email Address</label><input type="email" placeholder="you@example.com" id="le" autofocus/></div>
+        <div class="fg"><label>Password</label><input type="password" placeholder="Enter your password" id="lp"/></div>
+        <a href="#" class="forgot-link">Forgot password?</a>
+        <button class="btn-primary" onclick="handleLogin()" style="width:100%;justify-content:center;padding:13px;font-size:14px">Sign In</button>
+      </div>
+      <div id="loginSuccess" style="display:none;text-align:center;padding:32px 0">
+        <div style="font-size:36px;margin-bottom:12px">✓</div>
+        <h3 style="color:#fff;margin-bottom:6px">Welcome back!</h3>
+        <p style="color:var(--text2);font-size:13.5px">Redirecting to your dashboard...</p>
+      </div>
+      <div class="auth-footer-links">
+        <span>New to CypherX?</span>
+        <a href="signup.html">Create an account →</a>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function handleLogin(){const e=document.getElementById("le").value.trim(),p=document.getElementById("lp").value.trim();if(!e||!p){alert("Please enter your email and password.");return;}const btn=document.querySelector(".btn-primary");btn.disabled=true;btn.textContent="Signing in...";fetch("/api/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:e,password:p})}).then(r=>r.json()).then(data=>{if(data.success){localStorage.setItem("cx_token",data.data.token);localStorage.setItem("cx_user",JSON.stringify(data.data.user));document.getElementById("loginForm").style.display="none";document.getElementById("loginSuccess").style.display="block";setTimeout(()=>{window.location.href=data.data.user.role==="admin"?"/admin/":"/portal/";},1500);}else{alert(data.message||"Invalid email or password.");btn.disabled=false;btn.textContent="Sign In";}}).catch(()=>{alert("Connection error.");btn.disabled=false;btn.textContent="Sign In";});}
+</script>
+<script>
+// Lucide icons init
+(function initLucide(){
+  if(typeof lucide!=='undefined'){lucide.createIcons();}
+  else{document.addEventListener('DOMContentLoaded',function(){if(typeof lucide!=='undefined')lucide.createIcons();});}
+})();
+// Mobile menu
+function toggleMenu(){const m=document.getElementById('mobMenu');if(m)m.classList.toggle('open');}
+// Scroll reveal
+const _reveals=document.querySelectorAll('.reveal');
+const _obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');_obs.unobserve(e.target);}});},{threshold:0.08});
+_reveals.forEach(function(r){_obs.observe(r);});
+</script>
+</body>
+</html>
+<script>
+// Wire login form to CypherX API
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('form');
+    if (!form) return;
+
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const email    = form.querySelector('input[type="email"]')?.value?.trim();
+        const password = form.querySelector('input[type="password"]')?.value;
+        const btn      = form.querySelector('button[type="submit"]');
+        const errEl    = document.getElementById('login-error');
+
+        if (!email || !password) return;
+
+        btn.disabled = true;
+        btn.textContent = 'Signing in...';
+        if (errEl) errEl.style.display = 'none';
+
+        try {
+            const res  = await fetch('/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
+            });
+            const data = await res.json();
+
+            if (data.success) {
+                // Store token
+                localStorage.setItem('cx_token', data.data.token);
+                localStorage.setItem('cx_user', JSON.stringify(data.data.user));
+
+                // Redirect based on role
+                if (data.data.user.role === 'admin') {
+                    window.location.href = '/admin/';
+                } else {
+                    window.location.href = '/portal/';
+                }
+            } else {
+                if (errEl) {
+                    errEl.textContent = data.message || 'Invalid email or password.';
+                    errEl.style.display = 'block';
+                } else {
+                    alert(data.message || 'Invalid email or password.');
+                }
+                btn.disabled = false;
+                btn.textContent = 'Sign In';
+            }
+        } catch (err) {
+            alert('Connection error. Please try again.');
+            btn.disabled = false;
+            btn.textContent = 'Sign In';
+        }
+    });
+});
+</script>
